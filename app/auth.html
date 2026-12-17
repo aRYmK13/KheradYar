@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورود و ثبت‌نام — خردیار</title>
+  <meta name="description" content="به حساب خردیار وارد شو یا حساب بساز؛ جزوه، درسنامه و آزمون‌هایت یک‌جا می‌مانند.">
+  <meta name="theme-color" content="#0d0e18">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../electric-logo.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass-icon.css">
+  <link rel="stylesheet" href="auth.css">
+  <script>document.documentElement.classList.add("has-fade");</script>
+<script src="session.js?v=20261218c" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#authPanel">پرش به فرم ورود</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="پیوندهای اصلی">
+      <a href="path.html">مسیر آمادگی</a>
+      <a href="index.html#raveshha">روش‌ها</a>
+      <a href="index.html#tahlil">تحلیل</a>
+      <a href="darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="kargah.html">کارگاه</a>
+      <a href="yavar.html">دستیار</a>
+    </nav>
+    <a class="btn btn-ghost header-cta" href="index.html">بازگشت به خانه</a>
+  </div>
+</header>
+<main id="main" class="page-fade">
+  <div class="auth">
+    <div class="container auth__inner">
+      <section class="auth__panel" id="authPanel" aria-labelledby="authTitle">
+        <header class="auth__head">
+          <span class="eyebrow">حساب خردیار</span>
+          <h1 id="authTitle">وارد شو یا حساب بساز.</h1>
+          <p class="auth__lead">با یک حساب، جزوه‌ها، درسنامه‌ها و آزمون‌هایت یک‌جا می‌مانند و از هر دستگاهی در دسترس‌اند.</p>
+        </header>
+        <div class="auth__tabs" id="authTabs" role="tablist" aria-label="ورود یا ثبت‌نام">
+          <button class="auth__tab is-active" id="tabLogin" type="button" role="tab"
+                  aria-selected="true" aria-controls="panelLogin" tabindex="0">ورود</button>
+          <button class="auth__tab" id="tabSignup" type="button" role="tab"
+                  aria-selected="false" aria-controls="panelSignup" tabindex="-1">ثبت‌نام</button>
+        </div>
+        <p class="auth__status" id="authStatus" role="status" aria-live="polite"></p>
+        <!-- ورود -->
+        <form class="auth__form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+          <div class="field" data-field>
+            <label class="field__label" for="loginId">ایمیل یا شمارهٔ موبایل</label>
+            <div class="field__control">
+              <input class="field__input field__input--ltr" id="loginId" name="identifier" type="text"
+                     dir="ltr" inputmode="email" autocomplete="username" spellcheck="false"
+                     placeholder="you@example.com" aria-describedby="loginIdErr" required>
+            </div>
+            <p class="field__error" id="loginIdErr" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label class="field__label" for="loginPass">رمز عبور</label>
+            <div class="field__control">
+              <input class="field__input field__input--ltr field__input--toggle" id="loginPass" name="password"
+                     type="password" dir="ltr" autocomplete="current-password"
+                     placeholder="••••••••" aria-describedby="loginPassErr" required>
+              <button class="field__toggle" type="button" data-toggle-pass="loginPass"
+                      aria-label="نمایش رمز عبور" aria-pressed="false">
+                <svg data-icon-eye viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                </svg>
+                <svg data-icon-eye-off viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden>
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                  <path d="M4 4l16 16"/>
+                </svg>
+              </button>
+            </div>
+            <p class="field__error" id="loginPassErr" hidden></p>
+          </div>
+          <div class="auth__row">
+            <label class="check">
+              <input class="check__input" id="loginRemember" name="remember" type="checkbox" checked>
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">مرا به یاد بسپار</span>
+            </label>
+            <button class="auth__linkbtn" type="button" data-forgot>رمز را فراموش کردم</button>
+          </div>
+          <button class="btn btn-primary auth__submit" type="submit">ورود به حساب</button>
+          <p class="auth__swap">حساب نداری؟ <button class="auth__linkbtn" type="button" data-goto="signup">ثبت‌نام کن</button></p>
+        </form>
+        <!-- ثبت‌نام -->
+        <form class="auth__form" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate hidden>
+          <div class="field" data-field>
+            <label class="field__label" for="signupName">نام و نام خانوادگی</label>
+            <div class="field__control">
+              <input class="field__input" id="signupName" name="name" type="text"
+                     autocomplete="name" placeholder="مثلاً سارا رضایی"
+                     aria-describedby="signupNameErr" required>
+            </div>
+            <p class="field__error" id="signupNameErr" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label class="field__label" for="signupId">ایمیل یا شمارهٔ موبایل</label>
+            <div class="field__control">
+              <input class="field__input field__input--ltr" id="signupId" name="identifier" type="text"
+                     dir="ltr" inputmode="email" autocomplete="username" spellcheck="false"
+                     placeholder="09123456789" aria-describedby="signupIdErr" required>
+            </div>
+            <p class="field__error" id="signupIdErr" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label class="field__label" for="signupPass">رمز عبور</label>
+            <div class="field__control">
+              <input class="field__input field__input--ltr field__input--toggle" id="signupPass" name="password"
+                     type="password" dir="ltr" autocomplete="new-password"
+                     placeholder="••••••••" aria-describedby="signupPassErr signupPassHint" required>
+              <button class="field__toggle" type="button" data-toggle-pass="signupPass"
+                      aria-label="نمایش رمز عبور" aria-pressed="false">
+                <svg data-icon-eye viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                </svg>
+                <svg data-icon-eye-off viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden>
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                  <path d="M4 4l16 16"/>
+                </svg>
+              </button>
+            </div>
+            <div class="field__meter" data-meter data-level="0" aria-hidden="true">
+              <span class="field__meter-bar" data-strength-bar></span>
+            </div>
+            <p class="field__hint" id="signupPassHint" aria-live="polite">حداقل ۸ نویسه، با حرف و رقم.</p>
+            <p class="field__error" id="signupPassErr" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label class="field__label" for="signupConfirm">تکرار رمز عبور</label>
+            <div class="field__control">
+              <input class="field__input field__input--ltr field__input--toggle" id="signupConfirm" name="confirm"
+                     type="password" dir="ltr" autocomplete="new-password"
+                     placeholder="••••••••" aria-describedby="signupConfirmErr" required>
+              <button class="field__toggle" type="button" data-toggle-pass="signupConfirm"
+                      aria-label="نمایش رمز عبور" aria-pressed="false">
+                <svg data-icon-eye viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                </svg>
+                <svg data-icon-eye-off viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden>
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z"/>
+                  <circle cx="12" cy="12" r="3.1"/>
+                  <path d="M4 4l16 16"/>
+                </svg>
+              </button>
+            </div>
+            <p class="field__error" id="signupConfirmErr" hidden></p>
+          </div>
+          <div class="field field--check" data-field>
+            <label class="check">
+              <input class="check__input" id="signupTerms" name="terms" type="checkbox"
+                     aria-describedby="signupTermsErr">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">قوانین استفاده و حریم خصوصی را خوانده‌ام و می‌پذیرم.</span>
+            </label>
+            <p class="field__error" id="signupTermsErr" hidden></p>
+          </div>
+          <button class="btn btn-primary auth__submit" type="submit">ساختن حساب</button>
+          <p class="auth__swap">حساب داری؟ <button class="auth__linkbtn" type="button" data-goto="login">وارد شو</button></p>
+        </form>
+        <!-- پس از ورود / ثبت‌نام -->
+        <div class="auth__done" id="authDone" hidden>
+          <span class="auth__done-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M4.5 12.5l4.6 4.6L19.5 6.8"/>
+            </svg>
+          </span>
+          <h2 id="authDoneTitle" tabindex="-1">خوش آمدی.</h2>
+          <p>با حساب خودت می‌توانی مطالعه را از آخرین مرحله ادامه بدهی.</p>
+          <div class="auth__done-actions">
+            <a class="btn btn-primary" href="path.html">برو به مسیر آمادگی</a>
+            <button class="btn btn-ghost" type="button" data-signout>خروج از حساب</button>
+          </div>
+        </div>
+        <p class="auth__legal">با ادامه، <a href="privacy.html">سیاست حریم خصوصی</a> خردیار را می‌پذیری.</p>
+      </section>
+      <aside class="auth__aside">
+        <div class="emblem auth__emblem" data-emblem="aside" role="img"
+             aria-label="نشان خردیار: دو سر گاو بالدار بر فراز نیلوفر بنفش، با رشته‌های برق">
+          <div class="emblem__stage" data-emblem-stage>
+            <div class="emblem__aura" aria-hidden="true"></div>
+            <div class="emblem__float">
+              <div class="emblem__lotus" data-electric-logo="lotus" aria-hidden="true"></div>
+              <div class="emblem__crest" data-electric-logo="crest" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <h2>هر چه نمی‌خوانی، این‌جا می‌مانَد.</h2>
+        <ul class="auth__perks">
+          <li>درسنامهٔ شخصی، از جزوهٔ خودت</li>
+          <li>پرسش با ارجاع به فصل و صفحه</li>
+          <li>آزمون شبیه‌ساز با تحلیل نقطه‌ضعف</li>
+          <li>مرورِ فردا، از اشتباه‌های امروز</li>
+        </ul>
+        <p class="auth__note">اگر زیر ۱۸ سال داری، با رضایت والدین ثبت‌نام کن. <a href="path.html">آزمایش بدون حساب</a></p>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__bottom footer__bottom--slim">
+      <span>ساخته‌شده برای یادگیریِ ماندگار</span>
+      <span>© ۱۴۰۵ خردیار</span>
+    </div>
+  </div>
+</footer>
+<script src="../logo-assets.js" defer></script>
+<script src="../electric-logo.js" defer></script>
+<script src="../emblem.js" defer></script>
+<script src="page-fade.js?v=20261218c" defer></script>
+<script src="glass-icon.js?v=20261218c" defer></script>
+<script src="auth.js?v=20261218c" defer></script>
+</body>
+</html>

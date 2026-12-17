@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خردیار — هر چه نمی‌دانی، از خردیار بپرس</title>
+  <meta name="description" content="جزوه یا کتابت را بده؛ درسنامهٔ شخصی، پرسش با ارجاع به منبع و آزمون شبیه‌ساز با تحلیل نقطه‌ضعف بگیر.">
+  <meta name="theme-color" content="#0d0e18">
+  <meta property="og:title" content="خردیار — آمادگی امتحان، از دل جزوهٔ خودت">
+  <meta property="og:description" content="جزوه یا کتابت را بده؛ درسنامهٔ شخصی، پرسش با ارجاع به منبع و آزمون شبیه‌ساز با تحلیل نقطه‌ضعف بگیر.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/apple-touch-icon.png">
+  <meta property="og:image:width" content="180">
+  <meta property="og:image:height" content="180">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="circular-carousel.css">
+  <link rel="stylesheet" href="holo-mosaic.css">
+  <link rel="stylesheet" href="gradient-ascii.css">
+  <link rel="stylesheet" href="flip-card.css">
+  <link rel="stylesheet" href="tech-text.css">
+  <link rel="stylesheet" href="../electric-logo.css">
+  <link rel="stylesheet" href="crystalized-ball.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass-icon.css">
+  <script>document.documentElement.classList.add("has-fade");</script>
+<script src="session.js?v=20261218c" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <pattern id="knot" width="72" height="72" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#9a9dcd" stroke-width="1">
+        <rect x="18" y="18" width="36" height="36"/>
+        <rect x="18" y="18" width="36" height="36" transform="rotate(45 36 36)"/>
+        <circle cx="36" cy="36" r="7"/>
+        <path d="M0 36h72M36 0v72"/>
+      </g>
+    </pattern>
+    <pattern id="dia" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 6 3 12 8 18 3 24 8" fill="none" stroke="#303698" stroke-width="1"/>
+      <path d="M0 8 6 13 12 8 18 13 24 8" fill="none" stroke="#303698" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+</svg>
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#main" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="بخش‌های صفحه">
+      <a href="#masir">مسیر آمادگی</a>
+      <a href="#raveshha">روش‌ها</a>
+      <a href="#tahlil">تحلیل</a>
+      <a href="darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="path.html">مسیر من</a>
+      <a href="profile.html">پروفایل</a>
+      <a href="kargah.html">کارگاه</a>
+      <a href="yavar.html">دستیار</a>
+      <a href="#harim">حریم خصوصی</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="auth.html">ورود</a>
+      <a class="btn btn-primary header-cta" href="auth.html#signup">شروع رایگان</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="page-fade">
+  <!-- هیرو -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__waves" data-pattern-waves data-color="#9a9dcd" aria-hidden="true"></div>
+    <div class="hero__knot" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#knot)"/></svg></div>
+    <div class="hero__arc" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">آمادگی امتحان، از دل جزوهٔ خودت</span>
+        <h1 id="heroTitle" data-split>هر چه نمی‌دانی، از <span class="hl">خردیار</span> بپرس.</h1>
+        <p class="hero__lead">جزوه یا کتابت را بده؛ درسنامهٔ شخصی، پرسش با ارجاع به منبع و آزمون شبیه‌ساز با تحلیل نقطه‌ضعف بگیر.</p>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="auth.html#signup">شروع رایگان</a>
+          <a class="btn btn-ghost" href="#masir">ببین چطور کار می‌کند</a>
+        </div>
+      </div>
+      <div class="emblem" id="heroEmblem" data-emblem="hero" role="img" aria-label="نشان خردیار: دو سر گاو بالدار بر فراز نیلوفر بنفش، با رشته‌های برق">
+        <div class="emblem__stage" data-emblem-stage>
+          <div class="emblem__ring" aria-hidden="true"></div>
+          <div class="emblem__aura" aria-hidden="true"></div>
+          <div class="emblem__plate" aria-hidden="true"></div>
+          <div class="emblem__float">
+            <div class="emblem__lotus" data-electric-logo="lotus" aria-hidden="true"></div>
+            <div class="emblem__crest" data-electric-logo="crest" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider" aria-hidden="true"><svg><rect width="100%" height="16" fill="url(#dia)"/></svg></div>
+  <!-- پله‌ها -->
+  <section class="section steps-section" id="masir" aria-labelledby="stepsTitle">
+    <div class="steps-section__knot" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#knot)"/></svg></div>
+    <div class="container">
+      <div class="section-head">
+        <h2 id="stepsTitle" data-tech>از جزوهٔ خام تا آمادگی، در چهار پله</h2>
+        <p class="lead reveal">هر پله را بچرخان و بردار؛ یا با کلیدهای جهت‌دار ورق بزن.</p>
+        <a class="btn btn-primary" href="path.html">ورود به مسیر یادگیری من</a>
+      </div>
+      <!-- مسیر تعاملی: کاروسل سه‌بعدی + چهار کارت هم‌زمان -->
+      <div class="journey" id="journey" data-journey hidden>
+        <div class="journey__stage">
+          <div class="journey__carousel" id="journeyCarousel"></div>
+          <p class="journey__hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 12h8"/><path d="m11 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/>
+            </svg>
+            بکش، بچرخان یا با کلیدهای جهت‌دار جابه‌جا شو
+          </p>
+        </div>
+        <div class="journey__detail">
+          <ol class="journey__list" id="journeyList">
+            <li>
+              <button type="button" class="journey__item is-active" data-step="0" aria-current="step">
+                <span class="journey__num">۱</span>
+                <span class="journey__copy">
+                  <strong>جزوه را بده</strong>
+                  <span>PDF، عکس، متن یا فصل کتاب. خردیار ساختار درس را درمی‌آورد.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="journey__item" data-step="1">
+                <span class="journey__num">۲</span>
+                <span class="journey__copy">
+                  <strong>درسنامه بگیر</strong>
+                  <span>خلاصهٔ منظم، مفاهیم کلیدی و نقشهٔ راه؛ هر نکته با ارجاع به منبع.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="journey__item" data-step="2">
+                <span class="journey__num">۳</span>
+                <span class="journey__copy">
+                  <strong>بپرس و تمرین کن</strong>
+                  <span>متن را انتخاب کن و بپرس؛ بعد با تمرین کوتاه و بازخورد فوری یاد بگیر.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="journey__item" data-step="3">
+                <span class="journey__num">۴</span>
+                <span class="journey__copy">
+                  <strong>آزمون بده</strong>
+                  <span>آزمون شبیه‌ساز با زمان واقعی؛ تحلیل دقیق و برنامهٔ جبران تا روز امتحان.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- بدون جاوااسکریپت: همان چهار پله، خوانا و کامل -->
+      <div class="steps" id="stepsFallback">
+        <article class="step reveal" style="--d:0ms">
+          <span class="step__num">۱</span>
+          <svg class="step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <h3>جزوه را بده</h3>
+          <p>PDF، عکس، متن یا فصل کتاب. خردیار ساختار درس را درمی‌آورد.</p>
+        </article>
+        <article class="step reveal" style="--d:70ms">
+          <span class="step__num">۲</span>
+          <svg class="step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18.5z"/>
+            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 7h7"/>
+          </svg>
+          <h3>درسنامه بگیر</h3>
+          <p>خلاصهٔ منظم، مفاهیم کلیدی و نقشهٔ راه؛ هر نکته با ارجاع به منبع.</p>
+        </article>
+        <article class="step reveal" style="--d:140ms">
+          <span class="step__num">۳</span>
+          <svg class="step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.1-4.4A7.5 7.5 0 0 1 20 12.5Z"/>
+            <path d="M9 11h6M9 14.5h3.5"/>
+          </svg>
+          <h3>بپرس و تمرین کن</h3>
+          <p>متن را انتخاب کن و بپرس؛ بعد با تمرین کوتاه و بازخورد فوری یاد بگیر.</p>
+        </article>
+        <article class="step step--last reveal" style="--d:210ms">
+          <span class="step__num">۴</span>
+          <svg class="step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/>
+            <path d="m9 13 2 2 4-4"/>
+          </svg>
+          <h3>آزمون بده</h3>
+          <p>آزمون شبیه‌ساز با زمان واقعی؛ تحلیل دقیق و برنامهٔ جبران تا روز امتحان.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="divider" aria-hidden="true"><svg><rect width="100%" height="16" fill="url(#dia)"/></svg></div>
+  <!-- روش‌ها -->
+  <section class="section sci-section" id="raveshha" aria-labelledby="sciTitle">
+    <div class="sci-section__ascii" id="sciAscii" data-ascii aria-hidden="true"></div>
+    <div class="container sci-section__inner">
+      <div class="section-head">
+        <h2 id="sciTitle" data-tech>روش‌هایی که واقعاً یادگیری می‌سازند</h2>
+        <p class="lead reveal">هر قابلیت، روی یک یافتهٔ یادگیری شناختی بنا شده است.</p>
+      </div>
+      <div class="sci-grid">
+        <article class="sci-card reveal" style="--d:0ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>یادآوری فعال</h3>
+            <p>به‌جای دوباره‌خواندن، از خودت بپرس.</p>
+            <span class="sci-card__tag">Active Recall</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>همین حالا امتحانش کن</h3>
+            <p>بعد از هر بخش، کتاب را ببند و بی‌آنکه نگاه کنی، سه نکته را بلند بگو.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">۳۰ ثانیه · بدون کتاب</span>
+          </div>
+        </article>
+        <article class="sci-card reveal" style="--d:60ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>مرور فاصله‌دار</h3>
+            <p>کارت‌ها درست پیش از فراموشی برمی‌گردند.</p>
+            <span class="sci-card__tag">Spaced Repetition</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>فاصله‌ها را رعایت کن</h3>
+            <p>فردا، سه روز بعد، یک هفته بعد و سه هفته بعد برگرد؛ درست پیش از فراموشی.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">۱ · ۳ · ۷ · ۲۱ روز</span>
+          </div>
+        </article>
+        <article class="sci-card reveal" style="--d:120ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>اثر آزمون</h3>
+            <p>آزمون، خودش یک جلسهٔ یادگیری است.</p>
+            <span class="sci-card__tag">Testing Effect</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>به‌جای هایلایت، آزمون</h3>
+            <p>از خودت آزمون بگیر؛ حتی وقتی حس می‌کنی آماده نیستی. بازیابی، حافظه را می‌سازد.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">بدون کتاب</span>
+          </div>
+        </article>
+        <article class="sci-card reveal" style="--d:180ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>تمرین درهم</h3>
+            <p>مباحث را درهم تمرین کن تا انتخاب روش را یاد بگیری.</p>
+            <span class="sci-card__tag">Interleaving</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>ترتیب را به‌هم بزن</h3>
+            <p>سه مبحث را قاطی کن و ترتیب را عوض کن؛ انتخاب روش، خودش بخشی از تمرین است.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">۳ مبحث در یک نشست</span>
+          </div>
+        </article>
+        <article class="sci-card reveal" style="--d:240ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>توضیح ساده</h3>
+            <p>اگر ساده بگویی، فهمیده‌ای.</p>
+            <span class="sci-card__tag">Feynman</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>برای یک بچه توضیح بده</h3>
+            <p>مثل کسی توضیح بده که هیچ از موضوع نمی‌داند؛ هر جا گیر کردی، همان‌جا نفهمیده‌ای.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">بدون اصطلاح</span>
+          </div>
+        </article>
+        <article class="sci-card reveal" style="--d:300ms" data-flip>
+          <div class="sci-card__face" data-face="front">
+            <h3>اشتباهات طلایی</h3>
+            <p>هر خطا یک سرنخ؛ بازخورد فوری مسیر را اصلاح می‌کند.</p>
+            <span class="sci-card__tag">Error Analysis</span>
+          </div>
+          <div class="sci-card__face sci-card__face--back" data-face="back">
+            <h3>دفتر خطا بساز</h3>
+            <p>هر غلط را بنویس: چه شد، چرا شد، و دفعهٔ بعد چه می‌کنم. همان سه خط، بهترین معلم است.</p>
+            <span class="sci-card__tag sci-card__tag--rtl">دفتر خطا</span>
+          </div>
+        </article>
+      </div>
+      <p class="sci-note reveal">الهام‌گرفته از پژوهش‌های یادگیری؛ بدون ادعای عددی.</p>
+    </div>
+  </section>
+  <div class="divider" aria-hidden="true"><svg><rect width="100%" height="16" fill="url(#dia)"/></svg></div>
+  <!-- تحلیل -->
+  <section class="section analysis-section" id="tahlil" aria-labelledby="tahlilTitle">
+    <div class="container">
+      <div class="analysis-head">
+        <div class="section-head">
+          <h2 id="tahlilTitle" data-tech>تحلیل، نه فقط نمره.</h2>
+          <p class="lead reveal">هر آزمون، نقشهٔ دانسته‌ها و نداشته‌های توست؛ با یک برنامهٔ فردا.</p>
+        </div>
+        <div class="analysis-orb" aria-hidden="true">
+          <div class="analysis-orb__ball" data-crystal-ball></div>
+        </div>
+      </div>
+      <div class="analysis-wrap">
+        <div class="frame reveal" id="analysisFrame">
+          <div class="frame__bar">
+            <div class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="frame__url">www.kheradyar-study.ir/analysis</span>
+          </div>
+          <div class="frame__body">
+            <div class="frame__side">
+              <p class="frame__side-title">فضای من</p>
+              <ul class="frame__nav">
+                <li><span>داشبورد</span></li>
+                <li><span>درسنامه</span></li>
+                <li><span>پرسش‌ها</span></li>
+                <li><span>آزمون‌ها</span></li>
+                <li><span>اشتباهات طلایی</span></li>
+                <li><span>برنامهٔ مرور</span></li>
+                <li class="is-active"><span>تحلیل آزمون</span></li>
+              </ul>
+            </div>
+            <div class="frame__main">
+              <div class="frame__head">
+                <h3>تحلیل آزمون شبیه‌ساز — زیست‌شناسی ۲</h3>
+                <span class="chip">پیش‌نمایش نمونه</span>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <span class="stat__label">نمره</span>
+                  <span class="stat__value">۸۴ <small>از ۱۰۰</small></span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">زمان</span>
+                  <span class="stat__value">۵۲:۱۰</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">دقت</span>
+                  <span class="stat__value">۹۱٪</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">نزده</span>
+                  <span class="stat__value">۲</span>
+                </div>
+              </div>
+              <div class="charts">
+                <div class="panel">
+                  <p class="panel__title">تسلط موضوعی</p>
+                  <svg class="radar" viewBox="0 0 240 228" role="img" aria-labelledby="radarTitle">
+      <title id="radarTitle">نمودار تسلط موضوعی: مفاهیم ۸۶، کاربرد ۷۴، تحلیل ۵۸، سرعت ۷۰، دقت ۹۱ درصد</title>
+      <g fill="none" stroke="rgba(48,54,152,.22)" stroke-width="1">
+        <polygon points="120,95.5 102.4,108.3 109.1,129 130.9,129 137.6,108.3"/>
+        <polygon points="120,77 84.8,102.6 98.3,143.9 141.7,143.9 155.2,102.6"/>
+        <polygon points="120,58.5 67.2,96.8 87.4,158.9 152.6,158.9 172.8,96.8"/>
+        <polygon points="120,40 49.6,91.1 76.5,173.9 163.5,173.9 190.4,91.1"/>
+      </g>
+      <g stroke="rgba(48,54,152,.22)" stroke-width="1">
+        <line x1="120" y1="114" x2="120" y2="40"/>
+        <line x1="120" y1="114" x2="49.6" y2="91.1"/>
+        <line x1="120" y1="114" x2="76.5" y2="173.9"/>
+        <line x1="120" y1="114" x2="163.5" y2="173.9"/>
+        <line x1="120" y1="114" x2="190.4" y2="91.1"/>
+      </g>
+      <polygon class="radar__poly" points="120,50.4 67.9,97.1 94.8,148.7 150.4,155.9 184,93.2"/>
+        <circle class="radar__dot" cx="120" cy="50.4" r="2.6"/>
+        <circle class="radar__dot" cx="67.9" cy="97.1" r="2.6"/>
+        <circle class="radar__dot radar__dot--weak" cx="94.8" cy="148.7" r="3.6"/>
+        <circle class="radar__dot" cx="150.4" cy="155.9" r="2.6"/>
+        <circle class="radar__dot" cx="184" cy="93.2" r="2.6"/>
+        <text x="120" y="25" text-anchor="middle">مفاهیم <tspan class="radar-value">۸۶</tspan></text>
+        <text x="32.5" y="88.6" text-anchor="middle">کاربرد <tspan class="radar-value">۷۴</tspan></text>
+        <text x="65.9" y="191.4" text-anchor="middle" class="radar__weak-label">تحلیل <tspan class="radar-value radar-value--weak">۵۸</tspan></text>
+        <text x="174.1" y="191.4" text-anchor="middle">سرعت <tspan class="radar-value">۷۰</tspan></text>
+        <text x="207.5" y="88.6" text-anchor="middle">دقت <tspan class="radar-value">۹۱</tspan></text>
+    </svg>
+                </div>
+                <div class="stack">
+                  <div class="panel">
+                    <p class="panel__title">هیت‌مپ مطالعه — ۶ هفته</p>
+                    <div class="heat" role="img" aria-label="هیت‌مپ مطالعهٔ شش هفته، هر ستون یک هفته و هر خانه یک روز؛ از کم به پر">
+        <div class="heat__week"><i class="heat__cell" data-lvl="0"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="0"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="2"></i></div>
+        <div class="heat__week"><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="0"></i><i class="heat__cell" data-lvl="1"></i></div>
+        <div class="heat__week"><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="4"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="0"></i></div>
+        <div class="heat__week"><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="4"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i></div>
+        <div class="heat__week"><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="4"></i><i class="heat__cell" data-lvl="2"></i></div>
+        <div class="heat__week"><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="0"></i><i class="heat__cell" data-lvl="1"></i><i class="heat__cell" data-lvl="2"></i><i class="heat__cell" data-lvl="3"></i><i class="heat__cell" data-lvl="3"></i></div>
+      </div>
+      <div class="heat__legend" aria-hidden="true">
+        <span>کم</span>
+        <i style="background:rgba(48,54,152,.1)"></i>
+        <i style="background:rgba(48,54,152,.26)"></i>
+        <i style="background:rgba(48,54,152,.48)"></i>
+        <i style="background:rgba(108,113,182,.72)"></i>
+        <i style="background:rgba(167,169,211,.92)"></i>
+        <span>پر</span>
+      </div>
+                  </div>
+                  <div class="panel">
+                    <p class="panel__title">نقطه‌ضعف‌های باز</p>
+                    <ul class="weak-list">
+                      <li><span>تحلیل متن</span><span class="weak__val">۵۸٪</span><span class="chip">تمرین هدفمند</span></li>
+                      <li><span>تنفس سلولی</span><span class="weak__val">۶۲٪</span><span class="chip">تمرین هدفمند</span></li>
+                      <li><span>ژنتیک مندلی</span><span class="weak__val">۶۷٪</span><span class="chip">تمرین هدفمند</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="plan-card">
+                <span class="plan-card__label">برنامهٔ فردا</span>
+                <p>۱۵ کارت مرور + ۲ تمرین تحلیل + آزمون کوتاه فصل ۲</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <p class="phone__title">مرور فاصله‌دار</p>
+          <div class="phone__row">
+            <svg class="phone__ring" viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(48,54,152,.2)" stroke-width="6"/>
+              <circle cx="30" cy="30" r="24" fill="none" stroke="#303698" stroke-width="6" stroke-linecap="round"
+                      stroke-dasharray="102.5 48.3" transform="rotate(-90 30 30)"/>
+              <text x="30" y="34" text-anchor="middle">۶۸٪</text>
+            </svg>
+            <div class="phone__meta">
+              <strong>۱۲ کارت آماده</strong>
+              اشتباهات طلایی: ۳
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider" aria-hidden="true"><svg><rect width="100%" height="16" fill="url(#dia)"/></svg></div>
+  <!-- حریم خصوصی -->
+  <section class="section privacy-section" id="harim" aria-labelledby="privacyTitle">
+    <div class="container">
+      <div class="privacy-card reveal">
+        <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+          <path d="M32 14l4.4 9.6 10.6 1.2-7.8 7.2 2.2 10.4L32 37.4 22.6 42.4l2.2-10.4-7.8-7.2 10.6-1.2z" fill="currentColor" opacity=".85"/>
+        </svg>
+        <h2 id="privacyTitle" data-tech>دادهٔ نوجوان، امانت است.</h2>
+        <div class="pledges">
+          <div class="pledge">
+            <h3>پاسخ‌ها فقط از جزوهٔ خودت</h3>
+            <p>هر پاسخ با ارجاع به فصل و صفحه می‌آید؛ اگر در منبع نبود، صادقانه می‌گوییم.</p>
+          </div>
+          <div class="pledge">
+            <h3>بدون تبلیغ و بدون فروش داده</h3>
+            <p>نه تبلیغ شخصی‌سازی‌شده، نه فروش اطلاعات به شرکت‌های دیگر.</p>
+          </div>
+          <div class="pledge">
+            <h3>حق پاک‌کردن</h3>
+            <p>هر زمان بخواهی، فایل‌ها و تاریخچه‌ات برای همیشه حذف می‌شود.</p>
+          </div>
+          <div class="pledge">
+            <h3>حریم کلاس</h3>
+            <p>جزوه‌ها خصوصی می‌مانند؛ فقط با اجازهٔ تو با معلم یا هم‌گروهی به اشتراک گذاشته می‌شوند.</p>
+          </div>
+        </div>
+        <a class="privacy-link" href="privacy.html">سیاست حریم خصوصی کامل
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- دعوت نهایی -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="cta__holo" id="ctaHolo" data-holo aria-hidden="true"></div>
+    <div class="cta__veil" aria-hidden="true"></div>
+    <div class="cta__knot" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#knot)"/></svg></div>
+    <svg class="cta__stairs" viewBox="0 0 400 200" fill="none" aria-hidden="true">
+      <path d="M0 200h60v-40h60v-40h60V80h60V40h60V0" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M28 200h60v-40h60v-40h60V80h60V40h60V0" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
+    </svg>
+    <div class="container cta__inner">
+      <h2 id="ctaTitle" data-tech>شب امتحان، دیگر شبِ اضطراب نیست.</h2>
+      <p>اولین جزوه‌ات را بده؛ چند دقیقه بعد درسنامه و اولین آزمون آماده است.</p>
+      <a class="btn btn-primary" href="auth.html#signup">شروع رایگان</a>
+      <p class="cta__fine">بدون کارت بانکی؛ با یک فایل شروع کن.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#main" aria-label="خردیار، خانه">
+          <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+          <span class="brand__name">خردیار</span>
+        </a>
+        <p>هر چه نمی‌دانی، از خردیار بپرس. جزوه‌ات را بده؛ سرِ امتحان آماده برو.</p>
+      </div>
+      <div class="footer__col">
+        <h3>محصول</h3>
+        <ul>
+          <li><a href="#masir">مسیر آمادگی</a></li>
+          <li><a href="#raveshha">روش‌ها</a></li>
+          <li><a href="#tahlil">تحلیل آزمون</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>بیشتر</h3>
+        <ul>
+          <li><a href="privacy.html">حریم خصوصی</a></li>
+          <li><span class="is-plain">راهنمای معلم‌ها — به‌زودی</span></li>
+          <li><span class="is-plain">دربارهٔ خردیار — به‌زودی</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>ساخته‌شده برای یادگیریِ ماندگار</span>
+      <span>© ۱۴۰۵ خردیار</span>
+    </div>
+  </div>
+</footer>
+<script src="pattern-waves.js?v=20261218c" defer></script>
+<script src="circular-carousel.js?v=20261218c" defer></script>
+<script src="holo-mosaic.js?v=20261218c" defer></script>
+<script src="gradient-ascii.js?v=20261218c" defer></script>
+<script src="flip-card.js?v=20261218c" defer></script>
+<script src="tech-text.js?v=20261218c" defer></script>
+<script src="../logo-assets.js" defer></script>
+<script src="../electric-logo.js" defer></script>
+<script src="../emblem.js" defer></script>
+<script src="crystalized-ball.js?v=20261218c" defer></script>
+<script src="app.js?v=20261218c" defer></script>
+<script src="page-fade.js?v=20261218c" defer></script>
+<script src="glass-icon.js?v=20261218c" defer></script>
+</body>
+</html>

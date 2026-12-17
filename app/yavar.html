@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دستیار — خردیار</title>
+  <meta name="description" content="دستیارِ خردیار: سؤال را می‌شکند، در وب جست‌وجو می‌کند، محاسبه را به ابزار می‌سپارد و با منبع جواب می‌دهد.">
+  <meta name="theme-color" content="#0d0e18">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lattice-loader.css">
+  <link rel="stylesheet" href="sling-button.css">
+  <link rel="stylesheet" href="yavar.css">
+  <script>document.documentElement.classList.add("has-fade");</script>
+<script src="session.js?v=20261218c" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#yvThread">پرش به گفتگو</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="پیوندهای اصلی">
+      <a href="index.html#masir">مسیر آمادگی</a>
+      <a href="index.html#raveshha">روش‌ها</a>
+      <a href="darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="kargah.html">کارگاه</a>
+      <a href="yavar.html" aria-current="page">دستیار</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="auth.html">ورود</a>
+      <a class="btn btn-ghost header-cta" href="path.html">مسیر من</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="page-fade">
+  <section class="yv-head container">
+    <div class="yv-head__text">
+      <p class="yv-eyebrow">دستیارِ پژوهش</p>
+      <h1>سؤال بده؛ خودش می‌گردد، حساب می‌کند، و با منبع جواب می‌دهد.</h1>
+      <p class="yv-lead">
+        دستیار به‌جای حدس‌زدن، اول نقشه می‌کشد: چه چیزی را باید بداند، کجا باید بگردد، چه چیزی را باید حساب کند.
+        بعد ابزارها را صدا می‌زند و در پایان با ارجاع جواب می‌دهد. مراحلِ فکرش را می‌بینی و می‌توانی وسطِ کار متوقفش کنی.
+      </p>
+    </div>
+    <div class="yv-controls" role="group" aria-label="تنظیمِ دستیار">
+      <div class="yv-seg" role="radiogroup" aria-label="عمقِ پژوهش">
+        <button type="button" class="yv-seg__btn is-on" id="yvQuick" role="radio" aria-checked="true">پاسخِ سریع</button>
+        <button type="button" class="yv-seg__btn" id="yvDeep" role="radio" aria-checked="false">پژوهشِ عمیق</button>
+      </div>
+      <label class="yv-switch">
+        <input type="checkbox" id="yvWeb" checked>
+        <span class="yv-switch__track" aria-hidden="true"><span class="yv-switch__dot"></span></span>
+        <span>جست‌وجوی وب (گوگل)</span>
+      </label>
+      <button type="button" class="btn btn-ghost yv-new" id="yvNew">گفتگوی تازه</button>
+      <button type="button" class="btn btn-ghost yv-hist-btn" id="yvHistBtn" aria-expanded="false" aria-controls="yvHist">
+        تاریخچه
+        <span class="yv-hist-btn__n" id="yvHistCount" hidden>۰</span>
+      </button>
+    </div>
+  </section>
+  <section class="container yv" id="yvApp">
+    <div class="yv-thread" id="yvThread" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="yv-empty" id="yvEmpty">
+      <p class="yv-empty__title">از کجا شروع کنیم؟</p>
+      <div class="yv-sugs">
+        <button type="button" class="yv-sug" data-q="چرا آسمان آبی است؟ با منبع توضیح بده.">
+          <span class="yv-sug__k">توضیح</span>
+          <span class="yv-sug__t">چرا آسمان آبی است؟</span>
+        </button>
+        <button type="button" class="yv-sug" data-q="یک جسم با سرعت ۱۲ متر بر ثانیه پرتاب می‌شود و با شتاب ۳- متر بر مجذور ثانیه کند می‌شود. کجا می‌ایستد؟ گام‌به‌گام حل کن.">
+          <span class="yv-sug__k">حلِ مسئله</span>
+          <span class="yv-sug__t">حرکت با شتابِ منفی</span>
+        </button>
+        <button type="button" class="yv-sug" data-q="تفاوت ویروس و باکتری را در سه محور مقایسه کن و بگو آنتی‌بیوتیک روی کدام اثر دارد.">
+          <span class="yv-sug__k">مقایسه</span>
+          <span class="yv-sug__t">ویروس در برابر باکتری</span>
+        </button>
+        <button type="button" class="yv-sug" data-q="محاسبه کن: (۱٫۶×۱۰^-۱۹) تقسیم بر (۹٫۱×۱۰^-۳۱) چند می‌شود؟">
+          <span class="yv-sug__k">محاسبه</span>
+          <span class="yv-sug__t">نسبتِ بار به جرم</span>
+        </button>
+      </div>
+    </div>
+    <form class="yv-composer" id="yvForm">
+      <label class="yv-sr" for="yvInput">سؤالِ خود را بنویس</label>
+      <textarea class="yv-input" id="yvInput" rows="1" placeholder="سؤالت را بنویس…" autocomplete="off"></textarea>
+      <div class="yv-composer__bar">
+        <span class="yv-send" id="yvSendMount"></span>
+        <button type="button" class="btn btn-ghost yv-stop" id="yvStop" hidden>توقف</button>
+        <span class="yv-hint" id="yvHint">Enter بفرست · Shift+Enter خطِ تازه · پد را بکش و رها کن</span>
+        <button type="button" class="yv-key" id="yvKeyBtn" aria-expanded="false" aria-controls="yvKeyRow">کلید</button>
+      </div>
+      <div class="yv-keyrow" id="yvKeyRow" hidden>
+        <label class="yv-sr" for="yvKey">کلیدِ مدل</label>
+        <input class="yv-input yv-input--key" id="yvKey" type="password" placeholder="کلیدِ سرویسِ مدل…" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn btn-ghost" id="yvKeyEye" aria-pressed="false">نمایش</button>
+        <p class="yv-hint">کلید فقط در همین مرورگر می‌ماند.</p>
+      </div>
+    </form>
+  </section>
+</main>
+<footer class="site-footer site-footer--app">
+  <div class="container">
+    <nav class="yv-footnav" aria-label="ابزارهای خردیار">
+      <a href="darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="kargah.html">کارگاه</a>
+      <a href="yavar.html" aria-current="page">دستیار</a>
+    </nav>
+    <div class="footer__bottom footer__bottom--slim">
+      <span>هر پاسخ با منبع یا با اعتراف به ندانستن</span>
+      <span>© ۱۴۰۵ خردیار</span>
+    </div>
+  </div>
+</footer>
+  <div class="yv-hist" id="yvHist" hidden>
+    <div class="yv-hist__scrim" id="yvHistScrim"></div>
+    <aside class="yv-hist__panel" role="dialog" aria-modal="true" aria-labelledby="yvHistTitle" tabindex="-1" id="yvHistPanel">
+      <header class="yv-hist__head">
+        <h2 id="yvHistTitle">تاریخچهٔ گفتگوها</h2>
+        <button type="button" class="yv-hist__close" id="yvHistClose" aria-label="بستنِ تاریخچه">×</button>
+      </header>
+      <p class="yv-hist__lead">هر گفتگو در همین مرورگر می‌ماند. یکی را باز کن تا ادامه بدهی.</p>
+      <div class="yv-hist__list" id="yvHistList"></div>
+      <footer class="yv-hist__foot">
+        <button type="button" class="btn btn-primary yv-hist__new" id="yvHistNew">گفتگوی تازه</button>
+        <button type="button" class="yv-hist__clear" id="yvHistClear">پاک‌کردنِ همه</button>
+      </footer>
+    </aside>
+  </div>
+<script src="lattice-loader.js?v=20261218c"></script>
+<script src="sling-button.js?v=20261218c"></script>
+<script src="ai-config.js?v=20261218c"></script>
+<script src="yavar.js?v=20261218c" defer></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* ==========================================================================
+   GlassIcons — شیشهٔ شناورِ گوشهٔ صفحه
+   همان لایه‌بندیِ کامپوننت: کارتِ گرادیانی (plate) → شیشه (glass) → چهره.
+   ========================================================================== */
+
+.glass-dock {
+  --gi-size: 56px;
+  --gi-radius: 17px;
+  --gi-tint: rgba(223, 223, 223, 0.2);
+  --gi-shine: 0.85;
+  --gi-spread: 0.5;
+  --gi-tilt: 30deg;
+  --gi-ink: #ffffff;
+  --gi-label: rgba(244, 244, 245, 0.86);
+  --gi-drop: rgba(0, 0, 0, 0.45);
+  --gi-shade: 0.35;
+
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  width: var(--gi-size);
+  height: var(--gi-size);
+  isolation: isolate;
+}
+
+.glass-icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--gi-radius);
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-icon-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--gi-radius);
+  transform: rotate(var(--gi-tilt));
+  transform-origin: 100% 100%;
+  will-change: transform, opacity;
+}
+
+.glass-icon-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--gi-radius);
+  background: linear-gradient(var(--gi-tint), var(--gi-tint));
+  box-shadow: 0 12px 24px -14px var(--gi-drop);
+  will-change: transform, opacity;
+}
+
+.glass-icon-shade,
+.glass-icon-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.glass-icon-shade {
+  opacity: var(--gi-shade);
+}
+
+.glass-icon-shine {
+  opacity: var(--gi-shine);
+}
+
+.glass-icon-face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: var(--gi-radius);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.glass-icon:focus-visible .glass-icon-face {
+  outline: 2px solid var(--gi-label);
+  outline-offset: 4px;
+}
+
+.glass-icon-glyph {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  height: 46%;
+  color: var(--gi-ink);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+}
+
+.glass-icon-glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.glass-icon-label {
+  position: absolute;
+  /* آیکون به پایینِ صفحه چسبیده است؛ برچسب زیرش از کادر بیرون می‌افتاد */
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(16, 17, 29, 0.92);
+  border: 1px solid rgba(167, 169, 211, 0.22);
+  color: var(--gi-label);
+  font-family: var(--font, system-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .glass-icon:hover .glass-icon-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.glass-icon:focus-visible .glass-icon-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 640px) {
+  .glass-dock {
+    right: 14px;
+    bottom: 14px;
+    /* اندازهٔ درون‌خطی (از JS) را عمداً نادیده می‌گیریم تا در موبایل کوچک‌تر شود */
+    width: 50px;
+    height: 50px;
+  }
+
+  /* برچسب در موبایل جای تنگ می‌کند */
+  .glass-icon-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-icon-label {
+    transition: none;
+  }
+}

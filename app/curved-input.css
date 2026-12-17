@@ -1,0 +1,170 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   CurvedInput — فیلدِ قوسی (پورتِ وانیلا از React Bits)
+   متنِ تایپ‌شده روی یک کمان می‌نشیند و مکان‌نما عمود بر مماسِ کمان می‌ایستد.
+   ورودیِ واقعی سرِ جایش می‌مانَد (فقط نامرئی می‌شود) تا برچسب، خودکارپر شدن،
+   صفحه‌خوان و اعتبارسنجیِ موجود دست‌نخورده کار کنند.
+   ========================================================================== */
+
+.curved {
+  position: relative;
+  height: 78px;
+  min-width: 0;
+}
+
+.curved__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ریلِ کمان */
+.curved__rail {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.62;
+  transition: opacity 260ms var(--ease);
+}
+
+/* هالهٔ ریل، فقط وقتی فیلد فعال است */
+.curved__glow {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 260ms var(--ease);
+}
+
+.curved.is-focused .curved__rail {
+  opacity: 1;
+}
+
+.curved.is-focused .curved__glow {
+  opacity: 0.55;
+}
+
+/* متن‌ها ---------------------------------------------------------------- */
+.curved__text,
+.curved__placeholder,
+.curved__measure {
+  /* چیدمانِ لاتین تا ترتیبِ بصریِ رشتهٔ فارسی درست بمانَد؛
+     خودِ الگوریتمِ دوسویه، فارسی را راست‌به‌چپ می‌چیند */
+  direction: ltr;
+  font-family: inherit;
+  font-size: 18.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.curved__text {
+  fill: #eeeef6;
+  transition: opacity 200ms var(--ease);
+}
+
+.curved__placeholder {
+  fill: rgba(155, 157, 185, 0.72);
+  transition: opacity 200ms var(--ease);
+}
+
+.curved.is-empty .curved__text {
+  opacity: 0;
+}
+
+.curved:not(.is-empty) .curved__placeholder {
+  opacity: 0;
+}
+
+.curved__measure {
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* مکان‌نما --------------------------------------------------------------- */
+.curved__caret {
+  stroke: #d3d4e9;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(108, 113, 182, 0.85));
+}
+
+.curved.is-focused .curved__caret {
+  opacity: 1;
+  animation: curved-caret-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes curved-caret-blink {
+  0%,
+  54% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ورودیِ واقعی: نامرئی، ولی همان‌جا و همان‌اندازه ------------------------- */
+.curved.is-ready .curved__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 0;
+  cursor: text;
+  /* ۱۶ پیکسل تا iOS هنگامِ تمرکز زوم نکند */
+  font-size: 16px;
+}
+
+.curved.is-ready .curved__input:focus {
+  box-shadow: none;
+  background: none;
+}
+
+/* خطا ------------------------------------------------------------------- */
+.field.is-invalid .curved__rail {
+  stroke: #ff6b8a;
+  opacity: 0.95;
+}
+
+.field.is-invalid .curved__glow {
+  stroke: #ff6b8a;
+}
+
+.field.is-invalid .curved__text {
+  fill: #ffdbe2;
+}
+
+@media (max-width: 480px) {
+  .curved {
+    height: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curved__rail,
+  .curved__glow,
+  .curved__text,
+  .curved__placeholder {
+    transition: none;
+  }
+
+  .curved.is-focused .curved__caret {
+    animation: none;
+  }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کارگاه — خردیار</title>
+  <meta name="description" content="بعد از درس‌نامه: پرسش از متن با پاسخِ مستند، تمرین کوتاه با بازخورد، آزمون شبیه‌ساز با تحلیل، و داشبوردِ پیشرفت — همه از جزوهٔ خودت.">
+  <meta name="theme-color" content="#0d0e18">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass-icon.css">
+  <link rel="stylesheet" href="kargah.css">
+  <script>document.documentElement.classList.add("has-fade");</script>
+<script src="session.js?v=20261218c" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#kwTabs">پرش به بخش‌ها</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="پیوندهای اصلی">
+      <a href="index.html#masir">مسیر آمادگی</a>
+      <a href="index.html#raveshha">روش‌ها</a>
+      <a href="darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="kargah.html" aria-current="page">کارگاه</a>
+      <a href="yavar.html">دستیار</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="auth.html">ورود</a>
+      <a class="btn btn-ghost header-cta" href="path.html">مسیر من</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="page-fade">
+  <section class="kw" aria-labelledby="kwTitle">
+    <div class="container">
+      <header class="kw__head">
+        <span class="eyebrow">کارگاه · بعد از درس‌نامه</span>
+        <h1 id="kwTitle">خواندی؛ حالا باید یاد بگیری.</h1>
+        <p class="kw__lead">درس‌نامه خواندن، آمادگی نیست. اینجا از همان جزوه سه کار می‌کنیم: از متن می‌پرسی و پاسخِ مستند می‌گیری، تمرین کوتاه می‌زنی و اشتباه‌هایت ثبت می‌شود، و با یک آزمونِ شبیه‌ساز می‌فهمی کجا سوراخ داری. هر عددی که می‌بینی از کارِ خودت آمده، نه از آمارِ ساختگی.</p>
+        <div class="kw__note" id="kwNoteBar">
+          <span class="kw__note-dot" aria-hidden="true"></span>
+          <span class="kw__note-label" id="kwNoteLabel">جزوه‌ای بارگذاری نشده</span>
+          <a class="kw__note-link" href="darsnameh.html">تغییر در درس‌نامه‌ساز</a>
+          <button type="button" class="kw__note-demo" id="kwNoteDemo">جزوهٔ نمونه</button>
+        </div>
+      </header>
+      <nav class="kw__tabs" id="kwTabs" role="tablist" aria-label="بخش‌های کارگاه">
+        <button class="kw__tab is-active" id="tabAsk" role="tab" aria-selected="true" aria-controls="kwAsk" data-panel="kwAsk">
+          <span class="kw__tab-num">۱</span> پرسش از متن
+        </button>
+        <button class="kw__tab" id="tabDrill" role="tab" aria-selected="false" aria-controls="kwDrill" data-panel="kwDrill">
+          <span class="kw__tab-num">۲</span> تمرین
+        </button>
+        <button class="kw__tab" id="tabExam" role="tab" aria-selected="false" aria-controls="kwExam" data-panel="kwExam">
+          <span class="kw__tab-num">۳</span> آزمون شبیه‌ساز
+        </button>
+        <button class="kw__tab" id="tabDash" role="tab" aria-selected="false" aria-controls="kwDash" data-panel="kwDash">
+          <span class="kw__tab-num">۴</span> پیشرفت
+        </button>
+      </nav>
+      <!-- ۱) پرسش از متن ---------------------------------------------------- -->
+      <section class="kw-panel" id="kwAsk" role="tabpanel" aria-labelledby="tabAsk" tabindex="0">
+        <div class="kw-grid kw-grid--ask">
+          <div class="kw-card kw-read-card">
+            <div class="kw-card__head">
+              <h2>متنِ جزوه</h2>
+              <p class="kw-hint">با موس یک عبارت را انتخاب کن؛ سه کنش بالای آن ظاهر می‌شود.</p>
+            </div>
+            <div class="kw-read" id="kwRead" tabindex="0" aria-label="متن جزوه برای انتخاب"></div>
+            <div class="kw-empty" id="kwReadEmpty" hidden>
+              <p>هنوز جزوه‌ای نیست. اول در <a href="darsnameh.html">درس‌نامه‌ساز</a> جزوه‌ات را بگذار، یا همین‌جا نمونه را باز کن.</p>
+              <button type="button" class="btn btn-ghost" id="kwReadDemo">باز کردنِ جزوهٔ نمونه</button>
+            </div>
+          </div>
+          <div class="kw-card kw-thread-card">
+            <div class="kw-card__head kw-card__head--row">
+              <h2>گفت‌وگو</h2>
+              <button type="button" class="kw-mini" id="kwAskClear" hidden>پاک کردن</button>
+            </div>
+            <div class="kw-thread" id="kwThread" aria-live="polite">
+              <div class="kw-empty" id="kwThreadEmpty">
+                <p>هیچ پرسشی نپرسیده‌ای. یک عبارت از متن انتخاب کن یا پایین سؤالت را بنویس.</p>
+              </div>
+            </div>
+            <form class="kw-askbar" id="kwAskForm" novalidate>
+              <label class="kw-sr" for="kwAskInput">سؤال من</label>
+              <input class="kw-input" id="kwAskInput" type="text" autocomplete="off"
+                     placeholder="سؤال خودم دربارهٔ همین جزوه…">
+              <button class="btn btn-primary kw-askbar__send" id="kwAskSend" type="submit">بپرس</button>
+            </form>
+            <div class="kw-actions" id="kwQuick" hidden>
+              <span class="kw-actions__label">دربارهٔ انتخاب:</span>
+              <button type="button" class="kw-chip" data-act="explain">توضیح بده</button>
+              <button type="button" class="kw-chip" data-act="example">مثال بزن</button>
+              <button type="button" class="kw-chip" data-act="simple">ساده‌تر بگو</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ۲) تمرین ---------------------------------------------------------- -->
+      <section class="kw-panel" id="kwDrill" role="tabpanel" aria-labelledby="tabDrill" tabindex="0" hidden>
+        <div class="kw-grid kw-grid--drill">
+          <div class="kw-card">
+            <div class="kw-card__head kw-card__head--row">
+              <div>
+                <h2>تمرین کوتاه</h2>
+                <p class="kw-hint">ده سؤالِ چهارگزینه‌ای، صحیح/غلط، جای‌خالی و تشریحی از همان جزوه؛ قبل از دیدنِ پاسخ، مطمئن‌بودنت را بگو.</p>
+              </div>
+              <span class="kw-badge" id="kwDrillCount" hidden></span>
+            </div>
+            <div class="kw-empty" id="kwDrillEmpty">
+              <p>سؤال‌ها از جزوهٔ تو ساخته می‌شوند — نه از بانکِ عمومی.</p>
+              <button type="button" class="btn btn-primary" id="kwDrillStart">ساختِ ۱۰ سؤال</button>
+            </div>
+            <div class="kw-quiz" id="kwDrillBody" hidden>
+              <div class="kw-quiz__bar">
+                <span class="kw-quiz__step" id="kwDrillStep"></span>
+                <div class="kw-progress" aria-hidden="true"><span id="kwDrillBar"></span></div>
+              </div>
+              <div class="kw-q" id="kwDrillQ"></div>
+              <div class="kw-conf" id="kwDrillConf" hidden>
+                <span class="kw-conf__label">چقدر مطمئنی؟</span>
+                <button type="button" class="kw-chip" data-conf="low">کم</button>
+                <button type="button" class="kw-chip" data-conf="mid">متوسط</button>
+                <button type="button" class="kw-chip" data-conf="high">زیاد</button>
+              </div>
+              <div class="kw-feedback" id="kwDrillFb" hidden></div>
+              <div class="kw-quiz__foot">
+                <button type="button" class="btn btn-ghost" id="kwDrillSkip" hidden>رد کردن</button>
+                <button type="button" class="btn btn-primary" id="kwDrillNext" hidden>سؤالِ بعد</button>
+              </div>
+            </div>
+          </div>
+          <aside class="kw-card kw-mistakes">
+            <div class="kw-card__head kw-card__head--row">
+              <div>
+                <h2>اشتباه‌های طلایی</h2>
+                <p class="kw-hint">هر خطا خودکار اینجا ثبت می‌شود؛ یادداشت هم می‌توانی اضافه کنی.</p>
+              </div>
+              <span class="kw-badge" id="kwMistakeCount">۰</span>
+            </div>
+            <ul class="kw-mlist" id="kwMistakeList"></ul>
+            <p class="kw-empty kw-empty--slim" id="kwMistakeEmpty">هنوز خطایی ثبت نشده.</p>
+          </aside>
+        </div>
+      </section>
+      <!-- ۳) آزمون ---------------------------------------------------------- -->
+      <section class="kw-panel" id="kwExam" role="tabpanel" aria-labelledby="tabExam" tabindex="0" hidden>
+        <div class="kw-exam" id="kwExamSetup">
+          <div class="kw-card kw-card--narrow">
+            <div class="kw-card__head">
+              <h2>آزمونِ شبیه‌ساز</h2>
+              <p class="kw-hint">سؤال‌ها از جزوهٔ خودت، در چهار نوع: چهارگزینه‌ای، صحیح/غلط، جای‌خالی و تشریحی. نمرهٔ منفی پیش‌فرض خاموش است.</p>
+            </div>
+            <div class="kw-fields">
+              <div class="kw-field">
+                <label class="kw-label" for="kwExamN">تعداد سؤال</label>
+                <select class="kw-input" id="kwExamN">
+                  <option value="5">۵</option><option value="10" selected>۱۰</option><option value="15">۱۵</option><option value="20">۲۰</option>
+                </select>
+              </div>
+              <div class="kw-field">
+                <label class="kw-label" for="kwExamMin">زمان (دقیقه)</label>
+                <select class="kw-input" id="kwExamMin">
+                  <option value="5">۵</option><option value="15" selected>۱۵</option><option value="25">۲۵</option><option value="40">۴۰</option>
+                </select>
+              </div>
+              <div class="kw-field">
+                <label class="kw-label" for="kwExamMix">ترکیب سختی</label>
+                <select class="kw-input" id="kwExamMix">
+                  <option value="easy">آسان‌تر</option>
+                  <option value="mix" selected>متوسط</option>
+                  <option value="hard">سخت‌تر</option>
+                </select>
+              </div>
+              <div class="kw-field">
+                <label class="kw-label" for="kwExamNeg">نمرهٔ منفی</label>
+                <select class="kw-input" id="kwExamNeg">
+                  <option value="0" selected>خاموش</option>
+                  <option value="0.33">یک‌سوم</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary kw-wide" id="kwExamStart" type="button">شروعِ آزمون</button>
+            <p class="kw-hint kw-hint--center" id="kwExamStatus"></p>
+          </div>
+        </div>
+        <div class="kw-exam" id="kwExamRun" hidden>
+          <div class="kw-card kw-exam-run">
+            <div class="kw-exam__top">
+              <span class="kw-timer" id="kwTimer" role="timer" aria-live="off">۱۵:۰۰</span>
+              <span class="kw-quiz__step" id="kwExamStep"></span>
+              <button type="button" class="btn btn-ghost kw-finish" id="kwExamFinish">پایان و تحلیل</button>
+            </div>
+            <div class="kw-palette" id="kwPalette" aria-label="پالت سؤال"></div>
+            <div class="kw-q" id="kwExamQ"></div>
+            <div class="kw-exam__foot">
+              <button type="button" class="kw-chip" id="kwExamPrev">قبلی</button>
+              <button type="button" class="kw-chip" id="kwExamFlag">علامت‌زدن</button>
+              <button type="button" class="kw-chip kw-chip--solid" id="kwExamNext">بعدی</button>
+            </div>
+          </div>
+        </div>
+        <div class="kw-exam" id="kwExamResult" hidden></div>
+      </section>
+      <!-- ۴) پیشرفت --------------------------------------------------------- -->
+      <section class="kw-panel" id="kwDash" role="tabpanel" aria-labelledby="tabDash" tabindex="0" hidden>
+        <div class="kw-dash">
+          <div class="kw-stats" id="kwStats"></div>
+          <div class="kw-grid kw-grid--dash">
+            <div class="kw-card">
+              <div class="kw-card__head">
+                <h2>تسلط موضوعی</h2>
+                <p class="kw-hint">از پاسخ‌های درست و غلطِ همان موضوع — نه از حس.</p>
+              </div>
+              <div class="kw-radar" id="kwRadar"></div>
+            </div>
+            <div class="kw-card">
+              <div class="kw-card__head">
+                <h2>شش هفتهٔ اخیر</h2>
+                <p class="kw-hint">هر مربع یک روز؛ پررنگ‌تر یعنی کارِ بیشتر.</p>
+              </div>
+              <div class="kw-heat" id="kwHeat"></div>
+            </div>
+          </div>
+          <div class="kw-card kw-plan">
+            <div class="kw-card__head">
+              <h2>برنامهٔ فردا</h2>
+              <p class="kw-hint" id="kwPlanHint">از اشتباه‌های باز و کارت‌های مرور ساخته می‌شود.</p>
+            </div>
+            <ol class="kw-plan__list" id="kwPlanList"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <!-- نوارِ شناورِ انتخاب متن -->
+  <div class="kw-float" id="kwFloat" hidden role="toolbar" aria-label="کنش‌های انتخاب">
+    <button type="button" class="kw-float__btn" data-act="explain">توضیح بده</button>
+    <button type="button" class="kw-float__btn" data-act="example">مثال بزن</button>
+    <button type="button" class="kw-float__btn" data-act="simple">ساده‌تر</button>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__bottom footer__bottom--slim">
+      <span>پاسخ‌ها مستند به جزوهٔ خودت</span>
+      <span>© ۱۴۰۵ خردیار</span>
+    </div>
+  </div>
+</footer>
+<script src="ai-config.js?v=20261218c"></script>
+<script src="kargah.js?v=20261218c" defer></script>
+<script src="glass-icon.js?v=20261218c" defer></script>
+</body>
+</html>

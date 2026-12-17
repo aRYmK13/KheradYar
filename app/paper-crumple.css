@@ -1,0 +1,64 @@
+/* خردیار — PaperCrumple (پورت جاوااسکریپت خالص) */
+.paper-crumple {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+
+.paper-crumple-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.paper-crumple-hit {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+
+.paper-crumple-hit[data-held='true'] {
+  cursor: grabbing;
+}
+
+/* حلقهٔ تمرکز فقط برای پیمایش با صفحه‌کلید؛ با ماوس/لمس هیچ کادری دیده نمی‌شود. */
+.paper-crumple-hit:focus-visible {
+  outline: none;
+}
+
+.paper-crumple-hit:focus-visible:not([data-pointer='true']) {
+  outline: 2px solid var(--saffron, #f2b134);
+  outline-offset: 2px;
+}
+
+.paper-crumple-hit:disabled {
+  cursor: default;
+}
+
+.paper-crumple-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

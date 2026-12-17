@@ -1,0 +1,21 @@
+/* خردیار — TechText (پورت جاوااسکریپت خالص) */
+.tech-text {
+  position: relative;
+  display: block;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  /* شکستن خط با همان روشِ بوم (حریصانه) تا دو نسخه یکی دربیایند. */
+  text-wrap: wrap;
+}
+
+.tech-text-canvas {
+  display: block;
+  pointer-events: none;
+}
+
+/* متن اصلی فقط برای چیدمان و صفحه‌خوان می‌ماند. */
+.tech-text__ghost {
+  opacity: 0;
+  pointer-events: none;
+}

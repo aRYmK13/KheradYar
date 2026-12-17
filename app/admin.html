@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت | خردیار</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:radial-gradient(ellipse at 85% 0,#101231,transparent 55%),#0b0c18;color:#f6f6fa;min-height:100vh;font:16px/1.85 Peyda,sans-serif}
+main{width:min(96%,1180px);margin:auto;padding:22px 0 80px}
+nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:26px}
+h1,h2{font-family:Paykan,serif;margin:0;line-height:1.5}h1{font-size:clamp(28px,4.5vw,46px)}h2{font-size:24px;margin-bottom:12px}
+p{color:#cccde5;margin:6px 0 14px;overflow-wrap:anywhere}
+section{border:1px solid #ffffff21;border-radius:24px;padding:clamp(16px,2.6vw,28px);background:#151628ee;min-width:0;margin-bottom:18px}
+button,select,input,textarea,.action{background:#272946;border:1px solid #ffffff24;padding:8px 14px;border-radius:13px;color:inherit;font:inherit;max-width:100%}
+button,.action{cursor:pointer}button:hover:not(:disabled),.action:hover{background:#383c79}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#272c7d;border-color:#656ab3}.primary:hover:not(:disabled){background:#2d328d}
+.danger{background:#4a1f33;border-color:#ff8fb055}.danger:hover:not(:disabled){background:#67283f}
+label{display:block;margin:12px 0}input,select,textarea{width:100%}textarea{resize:vertical;line-height:1.7;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.muted{color:#9fa1c2;font-size:14px}
+.urlbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#ffffff0a;border:1px solid #ffffff17;border-radius:14px;padding:10px 14px;margin-top:10px}
+.urlbox code{direction:ltr;text-align:left;overflow-wrap:anywhere;font-size:13px;flex:1;min-width:200px;color:#c9f5e6}
+.pill{border-radius:999px;padding:3px 12px;background:#272a54;border:1px solid #ffffff22;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;background:none;border:0;padding:0;margin-bottom:18px}
+.stat{background:#151628ee;border:1px solid #ffffff21;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:26px;font-family:Paykan,serif}.stat span{color:#b2b4d8;font-size:14px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
+th{color:#b2b4d8;font-weight:normal;font-size:14px;white-space:nowrap}
+td b{display:block}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid #ffffff22;white-space:nowrap;margin-top:3px}
+.badge.active{background:#123f3a;color:#94ffe4;border-color:#2a7a6f}
+.badge.free{background:#272840;color:#cccde5}
+.badge.cancelled{background:#4a1f33;color:#ffb7c9;border-color:#7c3550}
+.badge.expired{background:#4b3a17;color:#ffe1a1;border-color:#7d6426}
+.badge.admin{background:#14163f;color:#bdbfde;border-color:#2a2f84}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acts button,.acts select{padding:5px 10px;font-size:13px;width:auto}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.cols section{margin-bottom:0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:14px;z-index:50;max-width:92%;box-shadow:0 10px 40px #0008}
+#toast.good{background:#17483f;color:#b7ffec;border:1px solid #2f8a79}
+#toast.bad{background:#62224a;color:#fff;border:1px solid #a8427d}
+.warn{background:#4b3a17;border:1px solid #7d6426;color:#ffe1a1;border-radius:16px;padding:10px 16px;margin-bottom:16px}
+.lock{max-width:640px;margin:8vh auto;text-align:center}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#272c7d,#151742);border:1px solid #ffffff2e;font:26px/1 Paykan,serif;color:#fff;flex:none}
+#adminProfile .who{flex:1;min-width:160px}#adminProfile .who b{font-size:19px}
+#lockMsg{color:#ffb7c9;font-size:17px}
+#aiResult,#pwMsg{min-height:1.7em;margin:8px 0}
+#proxyResult{white-space:pre-line;min-height:1.7em;margin:8px 0}
+.good{color:#94ffe4}.bad{color:#ffb7c9}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+<script src="admin.js?v=20261218c" defer></script>
+</head>
+<body><main>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/favicon.png" width="36" alt="">خردیار</a>
+  <div class="row"><span id="who" class="muted"></span><a class="action" href="profile.html">پروفایل من</a><a class="action" href="path.html#account">بازگشت به داشبورد</a></div>
+</nav>
+<div id="locked" hidden>
+  <section class="lock">
+    <h1>پنل مدیریت</h1>
+    <p id="lockMsg" role="alert"></p>
+    <a class="action primary" href="path.html#account">بازگشت به داشبورد و ورود دوباره</a>
+  </section>
+</div>
+<div id="panel" hidden>
+  <section>
+    <h1>پنل مدیریت</h1>
+    <p class="muted">این پنل فقط برای اولین کاربرِ ثبت‌نام‌شده است. نشانیِ آن هر دقیقه به یک رشتهٔ طولانیِ تصادفی تغییر می‌کند و نشانیِ قبلی باطل می‌شود؛ تا وقتی پنل باز است، نشانی خودکار به‌روز می‌شود.</p>
+    <div class="urlbox"><span>نشانیِ فعلی:</span><code id="curUrl" dir="ltr"></code><span id="countdown" class="pill"></span></div>
+  </section>
+  <section id="adminProfile">
+    <h2>پروفایل مدیر</h2>
+    <div class="row">
+      <span class="avatar" id="admAvatar" aria-hidden="true"></span>
+      <div class="who"><b id="admName"></b><div class="muted" id="admMeta"></div></div>
+      <span class="badge admin">مدیر</span>
+    </div>
+    <p class="muted">نام نمایشی، رمز حساب و داده‌هایت را از صفحهٔ پروفایل می‌توانی مدیریت کنی.</p>
+    <div class="row"><a class="action" href="profile.html">پروفایل من</a><a class="action" href="path.html#account">حساب و اشتراک</a></div>
+  </section>
+  <div id="toast" hidden></div>
+  <div id="defaultWarn" class="warn" hidden>رمزِ مدیریت هنوز روی مقدارِ پیش‌فرض است؛ از بخشِ «رمز مدیریت» آن را عوض کن.</div>
+  <div id="workerWarn" class="warn" hidden>درگاهِ مدل روی ورکرِ Cloudflare تنظیم شده است؛ در این حالت درخواست‌های مدل مستقیم از مرورگر به ورکر می‌روند و از سرور و پروکسیِ پنل عبور نمی‌کنند. برای اینکه تنظیماتِ پنل (مدل، کلید و پروکسی) روی مدل اثر کند، نشانیِ ورکر را از پنل خالی کن (یا در <code dir="ltr">app/ai-config.js</code> مقدارِ <code dir="ltr">worker</code> را خالی کن).</div>
+  <div id="staleWarn" class="warn" hidden>فایل‌های سرور به‌روز نیستند: <code dir="ltr">api.php</code> قدیمی است یا درست جایگزین نشده (پاسخِ سرور نشانهٔ نسخهٔ تازه را ندارد). محتویاتِ <code dir="ltr">kheradyarnewsite.zip</code> را در ریشهٔ <code dir="ltr">public_html</code> اکسترکت کن (با جایگزینی/Overwrite) و صفحه را با Ctrl+F5 تازه کن؛ تا آن وقت پروکسی و تنظیماتِ پنل روی درخواست‌ها اعمال نمی‌شوند.</div>
+  <section class="stats" id="stats" aria-label="آمار کلی"></section>
+  <section>
+    <h2>کاربران و اشتراک‌ها</h2>
+    <div class="tablewrap">
+      <table id="usersTable">
+        <thead><tr><th>نام</th><th>شناسه</th><th>ثبت‌نام</th><th>اشتراک</th><th>پایان</th><th>داده‌ها</th><th>مدیریت</th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="cols">
+    <section>
+      <h2>هوش مصنوعی، مدل و API</h2>
+      <form id="aiForm">
+        <label>سبکِ سرویس
+          <select id="aiStyle">
+            <option value="chat">chat — OpenAI Chat Completions</option>
+            <option value="responses">responses — OpenAI Responses API</option>
+            <option value="deepseek">deepseek — نشستِ وبِ دیپ‌سیک</option>
+          </select>
+        </label>
+        <label>مدل<input id="aiModel" maxlength="120" dir="ltr" placeholder="openai/gpt-oss-120b"></label>
+        <label>نشانیِ سرویس<input id="aiUrl" maxlength="400" dir="ltr" placeholder="https://api.groq.com/openai/v1/chat/completions"></label>
+        <label>کلیدِ API<input id="aiKey" type="password" maxlength="600" dir="ltr" autocomplete="off"></label>
+        <label>نشانیِ ورکرِ Cloudflare (اختیاری — اگر پر باشد، درخواست‌های مدل از مرورگر به ورکر می‌روند)
+          <input id="aiWorker" maxlength="400" dir="ltr" placeholder="خالی = بدونِ ورکر؛ درخواست‌ها از سرور می‌روند">
+        </label>
+        <label>توکنِ ورکر (اختیاری — همان KY_TOKEN که روی ورکر گذاشته‌ای)
+          <input id="aiToken" type="password" maxlength="300" dir="ltr" autocomplete="off">
+        </label>
+        <p class="muted">مدل، نشانیِ سرویس، کلید و ورکر همه از همین پنل به صفحه‌ها اعمال می‌شوند (صفحه‌ها در شروع از <code dir="ltr">/api/ai-config</code> می‌خوانند) و نیازی به ویرایشِ فایل‌ها نیست. نشانیِ ورکرِ پنل بر <code dir="ltr">app/ai-config.js</code> اولویت دارد؛ اگر این کادر را خالی ذخیره کنی ورکر غیرفعال می‌شود و «حذفِ ورکر» یعنی برگشت به مقدارِ فایل.</p>
+        <label>نشستِ دیپ‌سیک (فقط برای سبکِ deepseek)<input id="aiSession" type="password" maxlength="2000" dir="ltr" autocomplete="off"></label>
+        <label>کلیدِ جست‌وجوی گوگل — Serper (اختیاری)
+          <input id="aiSearch" type="password" maxlength="200" dir="ltr" autocomplete="off" placeholder="بدونِ کلید: گوگل‌نیوز + داک‌داک‌گو + بینگ">
+        </label>
+        <p class="muted">دستیار همیشه قبل از پاسخ در گوگل جست‌وجو می‌کند. با کلیدِ رایگانِ Serper (serper.dev) نتیجه‌های واقعیِ گوگل می‌آید؛ بدونِ آن از منابعِ گوگل‌نیوز و داک‌داک‌گو و بینگ استفاده می‌شود.</p>
+        <label>پروکسی‌های SOCKS5 (اختیاری — هر خط یکی)
+          <textarea id="aiProxy" rows="3" maxlength="2000" dir="ltr" autocomplete="off" spellcheck="false" placeholder="host:port یا user:pass@host:port"></textarea>
+        </label>
+        <p class="muted">می‌توانی چند پروکسی بدهی (هر خط یکی، حداکثر ۲۰). درخواست‌ها به‌ترتیب امتحان می‌شوند و اگر یکی در اتصال یا لیمیت (۴۲۹/۴۰۳) شکست بخورد، بعدی به کار می‌رود. همهٔ درخواست‌های خروجیِ سرور — مدل، جست‌وجو و خواندنِ صفحه — از این پروکسی‌ها عبور می‌کنند.</p>
+        <p id="aiHint" class="muted"></p>
+        <div class="row">
+          <button class="primary" type="submit">ذخیرهٔ تنظیمات</button>
+          <button type="button" id="aiTest">آزمونِ اتصال</button>
+          <button type="button" id="aiProxyTest">آزمونِ پروکسی</button>
+          <button type="button" id="aiClearKey">حذفِ کلیدِ ذخیره‌شده</button>
+          <button type="button" id="aiClearSearch">حذفِ کلیدِ جست‌وجو</button>
+          <button type="button" id="aiClearProxy">حذفِ پروکسی</button>
+          <button type="button" id="aiClearWorker">حذفِ ورکر از پنل</button>
+          <button type="button" id="aiClearToken">حذفِ توکنِ ورکر</button>
+        </div>
+        <p id="aiResult" role="status"></p>
+        <p id="proxyResult" role="status"></p>
+        <p class="muted">«آزمونِ پروکسی» هر پروکسی را مستقیم از سمتِ سرور به یک نشانیِ بیرونی وصل می‌کند و IPِ خروجی یا متنِ خطا را نشان می‌دهد؛ اگر پروکسی وصل شد ولی «آزمونِ اتصال» یا دستیار خطا داد، مشکل از پروکسی نیست (سرویسِ مدل، کلید یا ورکر را بررسی کن). «آزمونِ اتصال» مقادیرِ همین فرم را حتی قبل از ذخیره آزمون می‌کند.</p>
+      </form>
+    </section>
+    <section>
+      <h2>رمزِ مدیریت</h2>
+      <form id="pwForm">
+        <label>رمزِ فعلی<input id="pwCur" type="password" autocomplete="current-password" required></label>
+        <label>رمزِ جدید<input id="pwNew" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>تکرارِ رمزِ جدید<input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p id="pwMsg" role="status"></p>
+        <button class="primary" type="submit">تغییرِ رمز</button>
+      </form>
+      <p class="muted">با تغییرِ رمز، نشانی‌های قبلیِ پنل و نشست‌های مدیریت باطل می‌شوند و نشانیِ تازه‌ای ساخته می‌شود.</p>
+    </section>
+  </div>
+</div>
+</main>
+</body></html>

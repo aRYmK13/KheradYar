@@ -1,0 +1,680 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   خردیار — صفحهٔ ورود و ثبت‌نام
+   ۱) چیدمان  ۲) کارت فرم  ۳) زبانه‌ها  ۴) فیلدها  ۵) حالت موفق  ۶) ستون کنار
+   ۷) واکنش‌گرایی
+   ========================================================================== */
+
+/* ۱) چیدمان -------------------------------------------------------------- */
+.auth {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 120px);
+  padding-block: clamp(24px, 4vw, 56px) clamp(40px, 6vw, 88px);
+  overflow: hidden;
+}
+
+/* دو هالهٔ بنفش، یکی پشت فرم و یکی پشت ستون کنار */
+.auth::before {
+  content: "";
+  position: absolute;
+  inset: -30% -12% auto;
+  height: 78%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 58% at 76% 12%, rgba(48, 54, 152, 0.26), transparent 70%),
+    radial-gradient(40% 52% at 16% 0%, rgba(43, 48, 135, 0.2), transparent 74%);
+}
+
+/* بافتِ ریزِ شبکه، تا سطح تیره خالی نماند */
+.auth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, rgba(167, 169, 211, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 169, 211, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 60% at 50% 22%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 22%, #000 20%, transparent 78%);
+}
+
+.auth__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* در styles.css برای svg و اجزای چیدمان display ست شده است؛ آن قواعد از
+   [hidden] مرورگر قوی‌ترند، پس اینجا صریح پنهان می‌کنیم. */
+.auth [hidden] {
+  display: none !important;
+}
+
+/* ۲) کارت فرم ------------------------------------------------------------ */
+.auth__panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  padding: clamp(20px, 3.2vw, 36px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(35, 37, 68, 0.72) 0%, rgba(13, 14, 24, 0.86) 100%);
+  box-shadow:
+    0 30px 70px -34px rgba(0, 0, 0, 0.95),
+    0 2px 10px -6px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .auth__panel {
+    background: var(--card);
+    border-color: var(--border);
+  }
+}
+
+.auth__head .eyebrow {
+  color: var(--accent);
+  padding-block-end: 2px;
+}
+
+.auth__head h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.4;
+  margin-block: 6px 8px;
+}
+
+.auth__lead {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  max-width: 42ch;
+}
+
+/* ۳) زبانه‌ها ------------------------------------------------------------- */
+.auth__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-block: var(--space-5) var(--space-4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.auth__tab {
+  appearance: none;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 180ms var(--ease), background 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+.auth__tab:hover {
+  color: var(--text);
+}
+
+.auth__tab.is-active {
+  color: #fff;
+  background: linear-gradient(180deg, #5358a9 0%, #2b3087 100%);
+  box-shadow:
+    0 10px 24px -12px rgba(48, 54, 152, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.auth__tab:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* پیامِ سطح فرم (مثلاً «رمز را فراموش کردم») */
+.auth__status {
+  margin-block-end: var(--space-4);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(48, 54, 152, 0.26);
+  background: rgba(48, 54, 152, 0.1);
+  color: var(--accent);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.auth__status:empty {
+  display: none;
+}
+
+/* ۴) فیلدها -------------------------------------------------------------- */
+.auth__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auth__form[hidden] {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d9daec;
+}
+
+.field__control {
+  position: relative;
+  display: flex;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.98rem;
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease),
+    background 180ms var(--ease);
+}
+
+.field__input::placeholder {
+  color: rgba(155, 157, 185, 0.7);
+}
+
+.field__input:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(48, 54, 152, 0.08);
+  box-shadow: 0 0 0 4px rgba(48, 54, 152, 0.18);
+}
+
+/* ایمیل و رمز، لاتین نوشته می‌شوند */
+.field__input--ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.field__input--ltr::placeholder {
+  text-align: left;
+}
+
+/* خودکار‌پر شدن کروم، پس‌زمینهٔ زرد/آبی می‌آورد؛ با سایهٔ درونی خنثی می‌شود */
+.field__input:-webkit-autofill,
+.field__input:-webkit-autofill:hover,
+.field__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #1a1b30 inset;
+  caret-color: var(--text);
+}
+
+.field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 180ms var(--ease), background 180ms var(--ease);
+}
+
+.field__toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.field__toggle:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 1px;
+}
+
+.field__toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.field__input--toggle {
+  padding-inline-end: 50px;
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #ff9fb2;
+}
+
+.field__error::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-block-start: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.field__error[hidden] {
+  display: none;
+}
+
+.field.is-invalid .field__input {
+  border-color: #ff6b8a;
+  background: rgba(255, 107, 138, 0.08);
+}
+
+.field.is-invalid .field__input:focus {
+  box-shadow: 0 0 0 4px rgba(255, 107, 138, 0.18);
+}
+
+.field__hint {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: rgba(155, 157, 185, 0.9);
+}
+
+/* سنجهٔ قدرت رمز */
+.field__meter {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.field__meter-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #ff6b8a;
+  transition: width 240ms var(--ease), background 240ms var(--ease);
+}
+
+.field__meter[data-level="2"] .field__meter-bar {
+  background: #ffb86b;
+}
+
+.field__meter[data-level="3"] .field__meter-bar {
+  background: #6c71b6;
+}
+
+.field__meter[data-level="4"] .field__meter-bar {
+  background: #7de2a8;
+}
+
+/* چک‌باکس دست‌ساز */
+.field--check {
+  gap: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check__box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-block-start: 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 180ms var(--ease), border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.check__box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) scale(0.6);
+  opacity: 0;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.check__input:checked + .check__box {
+  border-color: transparent;
+  background: linear-gradient(180deg, #5358a9 0%, #2b3087 100%);
+}
+
+.check__input:checked + .check__box::after {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1);
+}
+
+.check__input:focus-visible + .check__box {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+.check__text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.field.is-invalid .check__box {
+  border-color: #ff6b8a;
+}
+
+.auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auth__linkbtn {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(108, 113, 182, 0.4);
+  transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
+}
+
+.auth__linkbtn:hover {
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+.auth__linkbtn:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.auth__submit {
+  width: 100%;
+  min-height: 52px;
+  margin-block-start: 4px;
+}
+
+.auth__submit[disabled] {
+  opacity: 0.72;
+  cursor: progress;
+  transform: none;
+}
+
+.auth__swap {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth__legal {
+  margin-block: var(--space-4) 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: rgba(155, 157, 185, 0.85);
+  text-align: center;
+}
+
+.auth__legal a {
+  color: var(--primary-light);
+  text-underline-offset: 3px;
+}
+
+/* ۵) حالت موفق ----------------------------------------------------------- */
+.auth__done {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding-block: var(--space-2);
+}
+
+.auth__done[hidden] {
+  display: none;
+}
+
+.auth__done-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 226, 168, 0.4);
+  background: rgba(125, 226, 168, 0.14);
+  color: #7de2a8;
+}
+
+.auth__done-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.auth__done h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.auth__done h2:focus {
+  outline: none;
+}
+
+.auth__done p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  max-width: 44ch;
+}
+
+.auth__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 4px;
+}
+
+/* در حالت موفق، تیتر «وارد شو یا حساب بساز» دیگر معنا ندارد */
+.auth__panel.is-done .auth__head {
+  display: none;
+}
+
+/* ۶) ستون کنار ----------------------------------------------------------- */
+.auth__aside {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+  justify-items: start;
+}
+
+/* نشان الکتریکی، هم‌اندازهٔ ستون و بدون کادرِ مربعی */
+.auth__emblem {
+  width: 100%;
+  max-width: 360px;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  margin-inline: 0 auto;
+  justify-self: start;
+}
+
+.auth__emblem .emblem__stage {
+  width: 100%;
+}
+
+.auth__aside h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.55;
+  max-width: 22ch;
+}
+
+.auth__perks {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth__perks li {
+  position: relative;
+  padding-inline-start: 32px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.auth__perks li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 54, 152, 0.42);
+  background: rgba(48, 54, 152, 0.16);
+}
+
+.auth__perks li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 9px;
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid #a7a9d3;
+  border-bottom: 1.5px solid #a7a9d3;
+  transform: rotate(-45deg);
+}
+
+.auth__note {
+  max-width: 40ch;
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid rgba(48, 54, 152, 0.4);
+  color: rgba(180, 181, 206, 0.92);
+  font-size: 0.86rem;
+  line-height: 1.9;
+}
+
+/* ۷) واکنش‌گرایی ---------------------------------------------------------- */
+@media (max-width: 960px) {
+  .auth {
+    min-height: 0;
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .auth__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth__panel {
+    max-width: 560px;
+  }
+
+  .auth__aside {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth__panel {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .auth__tabs {
+    margin-block: var(--space-4) var(--space-3);
+  }
+
+  .auth__row {
+    gap: 8px;
+  }
+
+  .auth__done-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth__tab,
+  .auth__linkbtn,
+  .field__input,
+  .field__meter-bar,
+  .check__box,
+  .check__box::after,
+  .field__toggle {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .auth__panel {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

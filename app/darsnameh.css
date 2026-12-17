@@ -1,0 +1,1482 @@
+/* ==========================================================================
+   درس‌نامه‌ساز — مرحلهٔ ۱ (تحلیل) و ۲ (درس‌نامهٔ آمادهٔ چاپ)
+   فقط چیدمانِ همین صفحه؛ رنگ و قلم از توکن‌های styles.css می‌آید.
+   ========================================================================== */
+
+/* در styles.css برای svg و بعضی اجزا display ست شده است و از قاعدهٔ [hidden]
+   مرورگر قوی‌تر است؛ پس پنهان‌سازی را صریح می‌کنیم. */
+.dn [hidden] {
+  display: none !important;
+}
+
+.dn {
+  position: relative;
+  padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 96px);
+  overflow: clip;
+}
+
+/* دو هالهٔ نرم تا سطح تیره صاف نماند */
+.dn::before,
+.dn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.dn::before {
+  inset-block-start: -12%;
+  inset-inline-end: -10%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle, rgba(48, 54, 152, 0.16), transparent 68%);
+}
+
+.dn::after {
+  inset-block-end: -18%;
+  inset-inline-start: -12%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(167, 169, 211, 0.1), transparent 70%);
+}
+
+/* --------------------------------------------------------------------------
+   سرصفحه
+   -------------------------------------------------------------------------- */
+.dn__head {
+  max-width: 62rem;
+  margin-block-end: clamp(28px, 3.4vw, 44px);
+}
+
+.dn__head h1 {
+  margin-block: var(--space-3) 0;
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.dn__lead {
+  margin-block-start: var(--space-4);
+  max-width: 68ch;
+  font-family: var(--font-alt);
+  font-size: clamp(1.02rem, 1.15vw, 1.16rem);
+  line-height: 1.95;
+  color: #babcd8;
+}
+
+/* نوارِ سه مرحله ---------------------------------------------------------- */
+.dn__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(22px, 2.6vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dn__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 190px;
+  padding: 11px 14px;
+  border: 1px solid rgba(167, 169, 211, 0.14);
+  border-radius: 999px;
+  background: rgba(24, 25, 40, 0.5);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.dn__step-num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 169, 211, 0.28);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.dn__step-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.dn__step-body strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d7d9eb;
+}
+
+.dn__step-body small {
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  color: #8f91b0;
+}
+
+.dn__step.is-active {
+  border-color: rgba(108, 113, 182, 0.5);
+  background: rgba(48, 54, 152, 0.14);
+  box-shadow: 0 0 0 1px rgba(108, 113, 182, 0.14), 0 10px 30px -18px rgba(48, 54, 152, 0.9);
+}
+
+.dn__step.is-active .dn__step-num {
+  background: linear-gradient(160deg, #6c71b6, #292e82);
+  border-color: transparent;
+  color: #fff;
+}
+
+.dn__step.is-done .dn__step-num {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #86efac;
+}
+
+.dn__step.is-done .dn__step-num::before {
+  content: "✓";
+  font-size: 0.8rem;
+}
+
+.dn__step.is-done .dn__step-num {
+  font-size: 0;
+}
+
+/* --------------------------------------------------------------------------
+   شبکه
+   -------------------------------------------------------------------------- */
+.dn__grid {
+  display: grid;
+  /* ستونِ اول در RTL سمتِ راست است: فرمِ باریک آن‌جا، سندِ پهن سمتِ چپ */
+  grid-template-columns: minmax(310px, 372px) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  align-items: start;
+}
+
+.dn__side {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dn__main {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   کارت‌ها
+   -------------------------------------------------------------------------- */
+.dn-card {
+  position: relative;
+  padding: 20px;
+  border: 1px solid rgba(167, 169, 211, 0.13);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(33, 34, 55, 0.72), rgba(16, 17, 30, 0.86));
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dn-card__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-end: 16px;
+}
+
+.dn-card__num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(48, 54, 152, 0.18);
+  border: 1px solid rgba(108, 113, 182, 0.3);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.dn-card__head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+/* رهاکردنِ فایل ----------------------------------------------------------- */
+.dn-drop {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 16px 14px;
+  margin-block-end: 16px;
+  border: 1px dashed rgba(167, 169, 211, 0.24);
+  border-radius: 14px;
+  background: rgba(48, 54, 152, 0.05);
+  text-align: center;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease);
+}
+
+.dn-drop.is-over {
+  border-color: rgba(108, 113, 182, 0.7);
+  background: rgba(48, 54, 152, 0.16);
+}
+
+.dn-drop__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgba(167, 169, 211, 0.26);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #e0e1ef;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.dn-drop__btn:hover {
+  border-color: rgba(167, 169, 211, 0.5);
+  background: rgba(48, 54, 152, 0.14);
+}
+
+.dn-drop__btn:active {
+  transform: scale(0.985);
+}
+
+.dn-drop__hint {
+  margin: 0;
+  font-family: var(--font-alt);
+  font-size: 0.82rem;
+  color: #8f91b0;
+}
+
+.dn-drop code,
+.dn-hint code,
+.dn-settings__note code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(48, 54, 152, 0.16);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  font-size: 0.86em;
+  color: #b7b9db;
+}
+
+/* برچسب و ورودی ----------------------------------------------------------- */
+.dn-label {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #aeb0cb;
+}
+
+.dn-textarea,
+.dn-input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(167, 169, 211, 0.16);
+  border-radius: 12px;
+  background: rgba(9, 9, 17, 0.6);
+  color: #e7e7f3;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), background 160ms var(--ease);
+  appearance: none;
+}
+
+.dn-textarea {
+  resize: vertical;
+  min-height: 132px;
+  max-height: 44vh;
+}
+
+.dn-textarea::placeholder,
+.dn-input::placeholder {
+  color: #656783;
+}
+
+.dn-textarea:focus,
+.dn-input:focus {
+  outline: none;
+  border-color: rgba(108, 113, 182, 0.62);
+  background: rgba(9, 9, 17, 0.82);
+  box-shadow: 0 0 0 3px rgba(48, 54, 152, 0.16);
+}
+
+.dn-input:disabled,
+.dn-textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+select.dn-input {
+  padding-inline-end: 34px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9aecb' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 15px;
+  background-position: left 12px center;
+  cursor: pointer;
+}
+
+select.dn-input option {
+  background: #131420;
+  color: #e7e7f3;
+}
+
+.dn-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 7px;
+}
+
+.dn-hint {
+  margin: 0;
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #8688a4;
+}
+
+.dn-linkbtn {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #888cc4;
+  font-family: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.dn-linkbtn:hover {
+  color: #c3c4e1;
+}
+
+/* فیلدها ------------------------------------------------------------------ */
+.dn-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+  margin-block-start: 16px;
+}
+
+.dn-field {
+  min-width: 0;
+}
+
+.dn-field--wide {
+  grid-column: 1 / -1;
+}
+
+/* مقطعِ پایهٔ انتخاب‌شده — لحن و طولِ جلسه از همین می‌آید */
+.dn-band {
+  display: block;
+  margin-block-start: 6px;
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #8f91b0;
+}
+
+/* کلید ------------------------------------------------------------------- */
+.dn-key {
+  position: relative;
+}
+
+.dn-key .dn-input {
+  padding-inline-end: 42px;
+}
+
+.dn-key__eye {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #8f91b0;
+  cursor: pointer;
+}
+
+.dn-key__eye:hover {
+  color: #b7b9db;
+  background: rgba(48, 54, 152, 0.14);
+}
+
+/* دکمه‌ها ----------------------------------------------------------------- */
+.dn-actions {
+  display: grid;
+  gap: 9px;
+  margin-block-start: 18px;
+}
+
+.dn-run {
+  position: relative;
+  width: 100%;
+  justify-content: center;
+}
+
+.dn-run .dn-run__label {
+  transition: opacity 160ms var(--ease);
+}
+
+.dn-run__spin {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+  animation: dn-spin 720ms linear infinite;
+}
+
+.dn-run.is-running .dn-run__spin {
+  opacity: 1;
+}
+
+.dn-run.is-running {
+  pointer-events: none;
+}
+
+@keyframes dn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dn-status {
+  margin: 12px 0 0;
+  min-height: 1.3em;
+  font-family: var(--font-alt);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #9698b8;
+}
+
+.dn-status.is-error {
+  color: #fda4af;
+}
+
+.dn-status.is-ok {
+  color: #86efac;
+}
+
+/* انتظار برای سهمیه: باید معلوم باشد که برنامه خوابیده نیست */
+.dn-status.is-wait {
+  color: #fbbf24;
+  animation: dn-wait-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dn-wait-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-status.is-wait {
+    animation: none;
+  }
+}
+
+/* تنظیمات ----------------------------------------------------------------- */
+.dn-settings {
+  padding: 0;
+}
+
+.dn-settings > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #bfc1e0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dn-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dn-settings > summary:hover {
+  color: #e0e1ef;
+}
+
+.dn-settings > summary svg {
+  transition: transform 220ms var(--ease);
+}
+
+.dn-settings[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.dn-settings__body {
+  display: grid;
+  gap: 14px;
+  padding: 0 18px 18px;
+}
+
+.dn-settings__note {
+  margin: 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid rgba(167, 169, 211, 0.1);
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: #82849f;
+}
+
+/* --------------------------------------------------------------------------
+   نوارِ ابزار
+   -------------------------------------------------------------------------- */
+.dn-toolbar {
+  position: sticky;
+  top: 84px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block-end: 14px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid rgba(167, 169, 211, 0.12);
+  border-radius: 999px;
+  background: rgba(13, 14, 24, 0.93);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.dn-toolbar__state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-alt);
+  font-size: 0.85rem;
+  color: #a6a8c6;
+}
+
+.dn-toolbar__state span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dn-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #5f617f;
+  transition: background 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.dn-dot.is-running {
+  background: #6c71b6;
+  box-shadow: 0 0 0 0 rgba(108, 113, 182, 0.6);
+  animation: dn-pulse 1.4s ease-out infinite;
+}
+
+.dn-dot.is-done {
+  background: #4ade80;
+}
+
+.dn-dot.is-error {
+  background: #fb7185;
+}
+
+@keyframes dn-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgba(108, 113, 182, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(108, 113, 182, 0);
+  }
+}
+
+.dn-toolbar__acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(167, 169, 211, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #b5b7da;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease),
+    opacity 160ms var(--ease);
+}
+
+.dn-tool:hover:not(:disabled) {
+  border-color: rgba(167, 169, 211, 0.42);
+  background: rgba(48, 54, 152, 0.14);
+  color: #eeeef6;
+}
+
+.dn-tool:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.dn-tool--accent {
+  border-color: transparent;
+  background: linear-gradient(160deg, #6c71b6, #272c7d);
+  color: #fff;
+}
+
+.dn-tool--accent:hover:not(:disabled) {
+  background: linear-gradient(160deg, #8b8ec5, #292e82);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   حالتِ خالی
+   -------------------------------------------------------------------------- */
+.dn-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(40px, 7vw, 76px) 24px;
+  border: 1px dashed rgba(167, 169, 211, 0.14);
+  border-radius: 22px;
+  text-align: center;
+  background: rgba(16, 17, 30, 0.4);
+}
+
+.dn-empty__art {
+  width: 96px;
+  color: #686cb4;
+  opacity: 0.85;
+}
+
+.dn-empty__art svg {
+  width: 100%;
+  height: auto;
+}
+
+.dn-empty p {
+  max-width: 42ch;
+  font-family: var(--font-alt);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: #9c9ebb;
+}
+
+.dn-empty__hint {
+  font-size: 0.88rem !important;
+  color: #76789a !important;
+}
+
+/* --------------------------------------------------------------------------
+   مرحله‌ها (کارتِ خروجی)
+   -------------------------------------------------------------------------- */
+.dn-stage {
+  padding: 20px clamp(16px, 2.4vw, 26px) 24px;
+  border: 1px solid rgba(167, 169, 211, 0.13);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(26, 27, 44, 0.7), rgba(15, 16, 27, 0.9));
+  box-shadow: 0 28px 70px -40px rgba(0, 0, 0, 0.9);
+}
+
+.dn-stage + .dn-stage {
+  margin-block-start: 16px;
+}
+
+.dn-stage--doc {
+  padding: 20px clamp(14px, 2vw, 22px) 22px;
+  background: linear-gradient(180deg, rgba(21, 22, 36, 0.8), rgba(12, 13, 22, 0.92));
+}
+
+.dn-stage__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block-end: 16px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid rgba(167, 169, 211, 0.12);
+}
+
+.dn-stage__head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.dn-badge {
+  padding: 3px 9px;
+  border: 1px solid rgba(167, 169, 211, 0.28);
+  border-radius: 999px;
+  background: rgba(48, 54, 152, 0.12);
+  font-family: var(--font-alt);
+  font-size: 0.74rem;
+  color: #9598ca;
+}
+
+.dn-badge--accent {
+  border-color: transparent;
+  background: linear-gradient(160deg, #6c71b6, #272c7d);
+  color: #fff;
+}
+
+.dn-stage__fold {
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border: 1px solid rgba(167, 169, 211, 0.18);
+  border-radius: 999px;
+  background: none;
+  color: #a6a8c6;
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.dn-stage__fold:hover {
+  color: #e0e1ef;
+  border-color: rgba(167, 169, 211, 0.4);
+}
+
+.dn-stage__meta {
+  margin-inline-start: auto;
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  color: #8f91b0;
+}
+
+.dn-stage.is-folded .dn-md {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   مارک‌داون — مشترکِ تحلیل (تیره) و سند (کاغذی)
+   -------------------------------------------------------------------------- */
+.dn-prose {
+  --md-ink: #d9daec;
+  --md-soft: #a6a8c6;
+  --md-line: rgba(167, 169, 211, 0.16);
+  --md-code: rgba(48, 54, 152, 0.14);
+  --md-quote: rgba(108, 113, 182, 0.9);
+  --md-head: #eeeef6;
+  font-size: 0.96rem;
+  line-height: 2;
+  color: var(--md-ink);
+  overflow-wrap: anywhere;
+}
+
+.dn-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.dn-prose > :last-child {
+  margin-block-end: 0;
+}
+
+.dn-prose h1,
+.dn-prose h2,
+.dn-prose h3,
+.dn-prose h4 {
+  margin-block: 1.6em 0.55em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--md-head);
+  letter-spacing: 0;
+}
+
+.dn-prose h1 {
+  font-size: 1.5rem;
+}
+
+.dn-prose h2 {
+  font-size: 1.26rem;
+}
+
+.dn-prose h3 {
+  font-size: 1.08rem;
+}
+
+.dn-prose h4 {
+  font-size: 0.98rem;
+  color: var(--md-soft);
+}
+
+.dn-prose p {
+  margin-block: 0 0.9em;
+}
+
+.dn-prose ul,
+.dn-prose ol {
+  margin-block: 0 1em;
+  padding-inline-start: 1.35em;
+}
+
+.dn-prose li {
+  margin-block-end: 0.4em;
+}
+
+.dn-prose li::marker {
+  color: var(--md-quote);
+}
+
+.dn-prose strong {
+  font-weight: 700;
+  color: var(--md-head);
+}
+
+.dn-prose em {
+  font-style: normal;
+  color: #b1b3d8;
+}
+
+.dn-prose a {
+  color: #9a9dcd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dn-prose code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--md-code);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  font-size: 0.88em;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* ریاضی ------------------------------------------------------------------- */
+/* بدونِ isolate، رشتهٔ چپ‌به‌راستِ فرمول داخلِ پاراگرافِ راست‌به‌چپ به‌هم
+   می‌ریزد: «1.6-×10}^19-(\{» */
+.dn-math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  max-width: 100%;
+  padding-inline: 3px;
+  font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--md-ink);
+}
+
+.dn-math--block {
+  display: block;
+  margin-block: 14px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid #b7b9db;
+  border-radius: 10px;
+  background: #f5f5fa;
+  text-align: left;
+  font-size: 1.02em;
+  overflow-x: auto;
+}
+
+.dn-prose pre {
+  margin-block: 0 1.1em;
+  padding: 12px 14px;
+  border: 1px solid var(--md-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.32);
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+}
+
+.dn-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: #a9abd4;
+}
+
+.dn-prose blockquote {
+  margin-block: 0 1.1em;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--md-quote);
+  border-radius: 0 10px 10px 0;
+  background: rgba(48, 54, 152, 0.08);
+  color: #c2c4e2;
+}
+
+.dn-prose blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+.dn-prose hr {
+  margin-block: 1.8em;
+  border: 0;
+  border-block-start: 1px solid var(--md-line);
+}
+
+.dn-prose table {
+  width: 100%;
+  margin-block: 0 1.2em;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dn-prose th,
+.dn-prose td {
+  padding: 8px 10px;
+  border: 1px solid var(--md-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.dn-prose th {
+  background: rgba(48, 54, 152, 0.14);
+  font-weight: 700;
+  color: var(--md-head);
+}
+
+.dn-prose tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* مکان‌نمای تایپ */
+.dn-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.16em;
+  background: currentColor;
+  opacity: 0.75;
+  animation: dn-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes dn-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   سندِ درس‌نامه — کاغذِ سفید، همان‌طور که چاپ می‌شود
+   -------------------------------------------------------------------------- */
+.dn-doc {
+  --md-ink: #171825;
+  --md-soft: #545670;
+  --md-line: #c4c5e1;
+  --md-code: #e4e5f2;
+  --md-quote: #2b3087;
+  --md-head: #10111b;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: clamp(26px, 4vw, 54px) clamp(20px, 4.4vw, 60px) clamp(30px, 4vw, 56px);
+  border-radius: 6px;
+  background: #fbfafd;
+  color: var(--md-ink);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.06), 0 34px 80px -38px rgba(0, 0, 0, 0.95);
+}
+
+.dn-doc .dn-prose,
+.dn-doc.dn-prose {
+  color: var(--md-ink);
+}
+
+.dn-doc.dn-prose pre {
+  background: #e8e8f3;
+}
+
+.dn-doc.dn-prose pre code {
+  color: #2f3152;
+}
+
+.dn-doc.dn-prose blockquote {
+  background: #ecedf6;
+  color: #3a3c5c;
+}
+
+.dn-doc.dn-prose tbody tr:nth-child(even) td {
+  background: #efeff7;
+}
+
+.dn-doc.dn-prose th {
+  background: #dddeee;
+}
+
+.dn-doc.dn-prose code {
+  color: #181b4c;
+}
+
+/* جلد --------------------------------------------------------------------- */
+.dn-cover {
+  padding-block-end: 26px;
+  margin-block-end: 30px;
+  border-block-end: 1px solid #c4c5e1;
+}
+
+.dn-cover__kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-block-end: 14px;
+  border-radius: 999px;
+  background: #e0e1ef;
+  color: #252a76;
+  font-family: var(--font-alt);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.dn-cover h1 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: #10111b;
+  letter-spacing: 0;
+}
+
+.dn-cover__sub {
+  margin-block: 10px 0;
+  font-family: var(--font-alt);
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #545670;
+}
+
+.dn-cover__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 18px;
+}
+
+.dn-cover__meta span {
+  padding: 5px 11px;
+  border: 1px solid #c4c5e1;
+  border-radius: 999px;
+  font-family: var(--font-alt);
+  font-size: 0.82rem;
+  color: #434459;
+  background: #fff;
+}
+
+/* جلسه‌ای که ننوشت ------------------------------------------------------- */
+.dn-session__fail {
+  margin-block: 18px 4px;
+  padding: 14px 16px;
+  border: 1px solid #f0cfcf;
+  border-radius: 12px;
+  background: #fdf5f5;
+}
+
+.dn-session__fail p {
+  margin: 0;
+  font-family: var(--font-alt);
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: #8a3b3b;
+}
+
+.dn-retry {
+  margin-block-start: 10px;
+  padding: 7px 14px;
+  border: 1px solid #e6c9c9;
+  border-radius: 10px;
+  background: #fff;
+  color: #8a3b3b;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.dn-retry:hover {
+  background: #fbebeb;
+  border-color: #d9b4b4;
+}
+
+.dn-retry:focus-visible {
+  outline: 2px solid #b45a5a;
+  outline-offset: 2px;
+}
+
+/* فهرست ------------------------------------------------------------------- */
+.dn-toc {
+  max-width: 34rem;
+  padding: 16px 18px;
+  margin-block-end: 30px;
+  border: 1px solid #cccde6;
+  border-radius: 12px;
+  background: #efeff7;
+}
+
+.dn-toc h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  color: #2f314d;
+  letter-spacing: 0;
+}
+
+.dn-toc ol {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  font-family: var(--font-alt);
+  font-size: 0.92rem;
+  line-height: 2;
+  color: #434459;
+}
+
+.dn-toc li::marker {
+  color: #373d9b;
+}
+
+/* هر جلسه ----------------------------------------------------------------- */
+.dn-doc .dn-session {
+  padding-block-start: 4px;
+}
+
+.dn-doc .dn-session > h2 {
+  padding-block-end: 8px;
+  margin-block: 2.2em 1em;
+  border-block-end: 2px solid #dddeee;
+  font-size: 1.34rem;
+  color: #1f213d;
+}
+
+.dn-doc .dn-session:first-of-type > h2 {
+  margin-block-start: 0;
+}
+
+.dn-doc .dn-session > h2::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: #373d9b;
+  vertical-align: 0.18em;
+}
+
+.dn-doc .dn-session h3 {
+  font-size: 1.02rem;
+  color: #1f2362;
+}
+
+/* --------------------------------------------------------------------------
+   واکنش‌گرایی
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .dn__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dn__side {
+    order: 2;
+  }
+
+  .dn__main {
+    order: 1;
+  }
+
+  .dn-toolbar {
+    top: 80px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dn__step {
+    flex: 1 1 100%;
+  }
+
+  .dn__step-body small {
+    font-size: 0.76rem;
+  }
+
+  .dn-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dn-toolbar {
+    border-radius: 18px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .dn-toolbar__state {
+    order: 2;
+    width: 100%;
+    padding-inline: 2px;
+  }
+
+  .dn-toolbar__acts {
+    order: 1;
+    width: 100%;
+  }
+
+  .dn-tool {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .dn-stage {
+    padding: 16px 13px 18px;
+    border-radius: 18px;
+  }
+
+  .dn-doc {
+    padding: 22px 17px 26px;
+  }
+
+  .dn-prose {
+    font-size: 0.94rem;
+    line-height: 1.95;
+  }
+
+  .dn-prose table {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-run__spin,
+  .dn-dot.is-running,
+  .dn-caret {
+    animation: none;
+  }
+
+  .dn-run__spin {
+    border-top-color: #fff;
+    opacity: 0.9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   چاپ / PDF
+   فقط سند می‌مانَد؛ همهٔ پوسته پنهان می‌شود. کاغذ A4، متنِ تیره روی سفید.
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  /* پوسته */
+  .skip-link,
+  .progress,
+  .site-header,
+  .site-footer,
+  .dn__head,
+  .dn__side,
+  .dn-toolbar,
+  .dn-empty,
+  .dn-stage--analysis,
+  .dn-stage__head {
+    display: none !important;
+  }
+
+  /* چیدمان */
+  .dn,
+  .dn .container,
+  .dn__grid,
+  .dn__main,
+  .dn-stage,
+  .dn-stage--doc,
+  .dn-doc {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+
+  .dn {
+    padding-block: 0 !important;
+  }
+
+  .dn::before,
+  .dn::after {
+    display: none !important;
+  }
+
+  .page-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  /* این‌ها باید بعد از ریستِ چیدمان بیایند؛ وگرنه `.dn-stage` دوباره
+     block می‌کندشان و پنلِ تحلیل هم چاپ می‌شود. */
+  .dn .dn-stage--analysis,
+  .dn .dn-stage__head,
+  .dn .dn-toolbar,
+  .dn .dn-empty {
+    display: none !important;
+  }
+
+  /* سند */
+  .dn-doc {
+    --md-ink: #111 !important;
+    --md-soft: #444 !important;
+    --md-line: #c3c4d6 !important;
+    --md-code: #eeeff7 !important;
+    --md-quote: #1f2362 !important;
+    --md-head: #000 !important;
+    font-size: 10.8pt;
+    line-height: 1.85;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* حاشیهٔ امن: اگر کاربر در پنجرهٔ چاپ «بدون حاشیه» را بزند، متن
+     به لبهٔ کاغذ نمی‌چسبد */
+  .dn-doc {
+    padding: 0 8mm 4mm !important;
+  }
+
+  .dn-doc p,
+  .dn-doc li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .dn-doc h1,
+  .dn-doc h2,
+  .dn-doc h3,
+  .dn-doc h4 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+
+  .dn-doc h2 {
+    break-inside: avoid;
+  }
+
+  /* جلد تنها در صفحهٔ اول */
+  /* جلد و فهرست با هم در صفحهٔ اول می‌نشینند تا صفحهٔ سفیدِ خالی نمانَد */
+  .dn-cover {
+    break-after: auto;
+    page-break-after: auto;
+    padding-block-end: 16px;
+    margin-block-end: 20px;
+  }
+
+  .dn-toc {
+    break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+    background: #fff !important;
+    border-color: #d2d3e4 !important;
+  }
+
+  /* هر جلسه از صفحهٔ نو */
+  .dn-doc .dn-session {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .dn-doc .dn-session:first-of-type {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .dn-prose blockquote,
+  .dn-prose pre,
+  .dn-prose table,
+  .dn-prose ul,
+  .dn-prose ol {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dn-prose pre {
+    background: #ecedf6 !important;
+    border: 1px solid #d6d7ea !important;
+    white-space: pre-wrap;
+    font-size: 9pt;
+  }
+
+  .dn-prose a {
+    color: #111 !important;
+    text-decoration: none;
+  }
+
+  .dn-caret,
+  .dn-session__fail {
+    display: none !important;
+  }
+}
+
+/* کاغذ: A4 با حاشیهٔ کم — حاشیهٔ امنِ خودِ سند هم در @media print اضافه شده */
+@page {
+  size: A4;
+  margin: 8mm;
+}

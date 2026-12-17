@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیر من | خردیار</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:radial-gradient(ellipse at 80% 0,#101233,transparent 52%),#0b0c18;color:#f6f6fa;min-height:100vh;font:17px/1.9 Peyda,sans-serif}
+main{width:min(94%,1050px);margin:auto;padding:24px 0 80px}
+nav,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:38px}
+h1,h2{font:clamp(30px,5vw,56px)/1.55 Paykan;margin:0}h2{font-size:26px}
+p{color:#cccde5;margin:8px 0 18px;overflow-wrap:anywhere}
+section{border:1px solid #ffffff21;border-radius:24px;padding:clamp(18px,3vw,32px);background:#151628ee;min-width:0}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin:20px auto}
+#steps{display:grid;gap:10px}#steps a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff12}
+#steps a:after{content:'←';margin-inline-start:auto}
+#steps b{border-radius:50%;background:#161845;min-width:36px;text-align:center}
+#steps a.now,#steps a:hover{border-color:#6f73b7;background:#272a54}
+#steps a.done b{background:#18504b;color:#94ffe4}
+button,select,input,.action{background:#272946;border:1px solid #ffffff24;padding:8px 15px;border-radius:13px;color:inherit;font:inherit;max-width:100%}
+button,.action{cursor:pointer}button:hover,.action:hover{background:#383c79}
+.primary{background:#272c7d}label{display:block;margin:16px auto}select,input{width:100%}
+#danger{color:#ffb7c9}summary{cursor:pointer;margin-top:18px}#account{scroll-margin:18px}
+dialog{background:#151628;color:#f6f6fa;border:1px solid #ffffff2b;border-radius:22px;padding:24px;width:min(92%,440px);font:inherit;box-shadow:0 24px 80px #00000080}
+dialog::backdrop{background:#03030acc;backdrop-filter:blur(4px)}
+dialog h2{font-size:24px;margin-bottom:6px}
+#adminErr{color:#ffb7c9;min-height:1.7em;margin:6px 0}
+#adminRow{margin-bottom:10px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{width:92%}}
+</style>
+<script src="session.js?v=20261218c" defer></script><script src="path.js?v=20261218c" defer></script>
+</head>
+<body><main>
+<nav><a class="brand" href="index.html"><img src="assets/favicon.png" width="36" alt="">خردیار</a>
+<a id="identity" href="auth.html">ورود یا ثبت‌نام</a></nav>
+<h1 id="title">مسیر یادگیری من</h1>
+<p id="intro"></p>
+<div class="grid"><section><h2>قدم بعدی</h2><p id="source"></p><div id="steps"></div></section>
+<section><h2>برنامهٔ مطالعه</h2>
+<form id="prefs">
+<label>پایه یا رشته (اختیاری)<input id="grade" maxlength="48" placeholder="مثلاً یازدهم تجربی"></label>
+<label>هدف<select id="goal"><option>امتحان مدرسه</option><option>نهایی</option><option>کنکور</option><option>یادگیری آزاد</option></select></label>
+<label>زمان روزانه<select id="minutes"><option value="15">۱۵ دقیقه</option><option value="30" selected>۳۰ دقیقه</option><option value="60">۶۰ دقیقه</option><option value="90">۹۰ دقیقه</option></select></label>
+<button class="primary">ذخیرهٔ برنامه</button></form><p id="schedule" role="status"></p></section>
+<section id="review"><h2>مرور امروز</h2><p id="due"></p><div id="card"></div></section>
+<section><h2>نتایج آزمون</h2><p id="results"></p><a class="action" href="kargah.html#dash">تحلیل و برنامهٔ فردا</a></section></div>
+<section id="account" hidden><h2>حساب و اشتراک</h2><p id="plan"></p>
+<div class="row" id="adminRow" hidden><button id="adminBtn">پنل مدیریت</button></div>
+<div class="row"><button id="trial" class="primary">فعال‌سازی رایگان پلاس برای ۷ روز</button>
+<button id="cancel">لغو دوره</button><a class="action" href="profile.html">پروفایل من</a><button id="logout">خروج از حساب</button></div>
+<details><summary>داده‌های من</summary><p>حذف داده‌های آموزشی، جزوه، تمرین، آزمون‌ها و کارت‌ها را پاک می‌کند.</p>
+<div class="row"><button id="download">دانلود داده‌ها</button><button id="clear">حذف داده‌های آموزشی</button></div>
+<form id="danger"><label>برای حذف دائمی حساب رمزت را وارد کن<input type="password" autocomplete="current-password" required></label><button>حذف حساب</button></form></details></section>
+</main>
+<dialog id="adminDialog" aria-labelledby="adminTitle">
+<form id="adminForm">
+<h2 id="adminTitle">ورود به پنل مدیریت</h2>
+<p>این بخش فقط برای مدیر است. رمزِ مدیریت را وارد کن؛ نشانیِ پنل هر دقیقه به یک رشتهٔ تصادفیِ تازه تغییر می‌کند.</p>
+<label>رمزِ مدیریت<input id="adminPass" type="password" autocomplete="current-password" required></label>
+<p id="adminErr" role="alert"></p>
+<div class="row"><button class="primary" type="submit">ورود به پنل</button><button type="button" id="adminClose">بستن</button></div>
+</form>
+</dialog>
+</body></html>

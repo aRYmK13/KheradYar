@@ -1,0 +1,69 @@
+/* خردیار — CrystalizedBall
+   ظرفِ کامپوننت + جای‌گیریِ گویِ کریستالی در بخش «تحلیل، نه فقط نمره». */
+
+.crystalized-ball {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.crystalized-ball__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* سرِ بخش تحلیل: تیتر در یک ستون، گوی در ستون دیگر */
+.analysis-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 360px);
+  align-items: center;
+  gap: var(--space-5);
+  margin-block-end: var(--space-7);
+}
+
+.analysis-head .section-head {
+  margin-block-end: 0;
+}
+
+.analysis-orb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-inline-start: auto;
+  isolation: isolate;
+}
+
+/* هالهٔ زیر گوی، تا روی سطح تیره بنشیند */
+.analysis-orb::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 55%,
+    rgba(48, 54, 152, 0.22),
+    rgba(43, 48, 135, 0.08) 52%,
+    transparent 72%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.analysis-orb__ball {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 860px) {
+  .analysis-head {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .analysis-orb {
+    width: min(62vw, 260px);
+    margin-inline: auto;
+  }
+}

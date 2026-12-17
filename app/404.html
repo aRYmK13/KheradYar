@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحه پیدا نشد | خردیار</title>
+  <meta name="description" content="این نشانی روی خردیار نیست. از این‌جا برگرد به خانه یا مسیر آمادگی‌ات را ادامه بده.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/app/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/app/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app/styles.css">
+  <style>
+    body.void-page {
+      background: var(--surface);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .void-page .site-header {
+      background: rgba(9, 9, 17, 0.78);
+      border-bottom-color: var(--border);
+      backdrop-filter: saturate(175%) blur(18px);
+      -webkit-backdrop-filter: saturate(175%) blur(18px);
+    }
+    .void-page .brand__name { color: var(--text); }
+    .void-page .nav a { color: var(--text-muted); }
+    .void-page .nav a:hover,
+    .void-page .nav a:focus-visible { color: var(--text); }
+    .void-page .header-login { color: var(--text-muted); }
+    .void-page .header-login:hover { color: var(--text); }
+    .void {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      isolation: isolate;
+    }
+    .void__stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 52vh;
+      overflow: hidden;
+      contain: paint;
+    }
+    .void__glow {
+      position: absolute;
+      inset: -20% -10%;
+      pointer-events: none;
+      background:
+        radial-gradient(42% 46% at 50% 44%, rgba(48, 54, 152, 0.16), transparent 72%),
+        radial-gradient(30% 34% at 68% 66%, rgba(108, 113, 182, 0.10), transparent 74%);
+      filter: blur(30px);
+    }
+    .void__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      transition: opacity 700ms var(--ease);
+    }
+    .void__canvas.is-ready { opacity: 1; }
+    .void__copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 0 var(--space-4) var(--space-8);
+      text-align: center;
+      margin-block-start: calc(var(--space-8) * -1);
+    }
+    .void__caption {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 0.6vw + 0.8rem, 1.05rem);
+      letter-spacing: 0.01em;
+    }
+    .void-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-block-start: var(--space-4);
+      padding: 0.72em 1.6em;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 600;
+      font-size: clamp(0.92rem, 0.5vw + 0.82rem, 1rem);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 30px -12px rgba(48, 54, 152, 0.55);
+      transition: transform var(--dur) var(--ease), background 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+    .void-pill:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 16px 40px -14px rgba(48, 54, 152, 0.7); }
+    .void-pill:active { transform: translateY(0) scale(0.985); }
+    .void-pill:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 3px; }
+    .void__alt {
+      margin-block-start: var(--space-3);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .void__alt a { color: rgba(167, 169, 211, 0.9); text-decoration: none; border-bottom: 1px solid rgba(167, 169, 211, 0.28); }
+    .void__alt a:hover { color: var(--text); border-bottom-color: var(--primary-light); }
+    .void-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .void-bar a { color: inherit; text-decoration: none; }
+    .void-bar a:hover { color: var(--text); }
+    .void-bar__links { display: flex; gap: var(--space-3); }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .void-page .skip-link { color: var(--primary-foreground); background: var(--primary); }
+    @media (max-width: 600px) {
+      .void { justify-content: center; }
+      .void__stage { flex: 0 0 auto; height: 44vh; min-height: 0; }
+      .void__copy { padding-block: 0 var(--space-5); margin-block-start: 0; }
+      .void-pill { width: min(100%, 280px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .void__canvas { transition: none; }
+      .void-pill { transition: none; }
+      .void-pill:hover { transform: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add("has-fade");</script>
+  <script src="/app/session.js?v=20261218c" defer></script>
+  <script src="/app/page-fade.js?v=20261218c" defer></script>
+</head>
+<body class="void-page">
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/app/index.html" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="/app/assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="بخش‌های صفحه">
+      <a href="/app/index.html#masir">مسیر آمادگی</a>
+      <a href="/app/index.html#raveshha">روش‌ها</a>
+      <a href="/app/index.html#tahlil">تحلیل</a>
+      <a href="/app/darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="/app/path.html">مسیر من</a>
+      <a href="/app/profile.html">پروفایل</a>
+      <a href="/app/kargah.html">کارگاه</a>
+      <a href="/app/yavar.html">دستیار</a>
+      <a href="/app/index.html#harim">حریم خصوصی</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" id="identity" href="/app/auth.html">ورود</a>
+      <a class="btn btn-primary header-cta" href="/app/auth.html#signup">شروع رایگان</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="void page-fade">
+  <h1 class="sr-only">صفحه پیدا نشد — خطای ۴۰۴</h1>
+  <div class="void__stage" aria-hidden="true">
+    <div class="void__glow"></div>
+    <canvas class="void__canvas" id="void-ascii"></canvas>
+  </div>
+  <noscript>
+    <style>
+      .void__stage { display: grid; place-items: center; }
+      .void__canvas { display: none; }
+      .void__stage::after {
+        content: "404";
+        font-family: var(--font-head);
+        font-size: min(32vw, 200px);
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </noscript>
+  <div class="void__copy">
+    <p class="void__caption">صفحه پیدا نشد</p>
+    <a class="void-pill" href="/app/index.html">برگشت به خانه</a>
+    <p class="void__alt">یا <a href="/app/yavar.html">مسیر درست را از دستیار بپرس</a></p>
+  </div>
+  <div class="void-bar">
+    <span>خطای ۴۰۴ — این برگ از دفتر افتاد</span>
+    <span class="void-bar__links">
+      <a href="/app/path.html">مسیر من</a>
+      <a href="/app/darsnameh.html">درس‌نامه‌ساز</a>
+      <a href="/app/index.html">خردیار</a>
+    </span>
+  </div>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById("void-ascii");
+  var stage = canvas && canvas.closest(".void__stage");
+  if (!canvas || !stage) return;
+  var ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+  var RAMP = " .:-=+*#";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var Q = new URLSearchParams(location.search);
+  var FIX = Q.get("angle") !== null ? parseFloat(Q.get("angle")) : null;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var cols = 0, rows = 0, cell = 12, ready = false;
+  var px, py, pz, pa, count = 0, depth = 1;
+  var zbuf, tbuf, cx = 0, cy = 0, focal = 1;
+  var offYaw = 0, offYawT = 0, offPitch = 0, offPitchT = 0;
+  var pointer = { x: -1e4, y: -1e4, active: false };
+  var frame = 0, start = 0, running = false;
+  function hash(x, y) {
+    var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function build() {
+    var rect = stage.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    cell = Math.min(12, Math.max(7, Math.round(w / 120)));
+    cols = Math.ceil(w / cell);
+    rows = Math.ceil(h / cell);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2;
+    focal = Math.max(w, h) * 1.45;
+    /* 2D mask of the glyph at half-cell resolution */
+    var mcols = Math.max(80, Math.round(w / (cell * 0.38)));
+    var mrows = Math.max(50, Math.round(h / (cell * 0.38)));
+    var m = document.createElement("canvas");
+    m.width = mcols;
+    m.height = mrows;
+    var mc = m.getContext("2d", { willReadFrequently: true });
+    if (!mc) return;
+    mc.font = '900 40px Paykan, Peyda, Vazirmatn, sans-serif';
+    var mw = mc.measureText("404").width || 90;
+    var scale = Math.min((mcols * 0.94) / mw, (mrows * 0.8) / 40);
+    var size = Math.max(8, 40 * scale);
+    mc.font = '900 ' + size + 'px Paykan, Peyda, Vazirmatn, sans-serif';
+    mc.textAlign = "center";
+    mc.textBaseline = "middle";
+    mc.fillStyle = "#fff";
+    mc.fillText("404", mcols / 2, mrows / 2 + size * 0.02);
+    var data = mc.getImageData(0, 0, mcols, mrows).data;
+    /* extrude the mask into a point cloud */
+    var sp = w / mcols;
+    depth = Math.max(cell * 2.4, Math.min(cell * 3.4, w * 0.032));
+    var layers = 12;
+    var maxPts = mcols * mrows * layers;
+    var X = new Float32Array(maxPts);
+    var Y = new Float32Array(maxPts);
+    var Z = new Float32Array(maxPts);
+    var A = new Float32Array(maxPts);
+    var n = 0;
+    for (var r = 0; r < mrows; r++) {
+      for (var c = 0; c < mcols; c++) {
+        var a = data[(r * mcols + c) * 4 + 3] / 255;
+        if (a < 0.26) continue;
+        a = Math.min(1, a * 1.45);
+        var wx = (c - mcols / 2 + 0.5) * sp;
+        var wy = (r - mrows / 2 + 0.5) * sp;
+        for (var l = 0; l < layers; l++) {
+          X[n] = wx;
+          Y[n] = wy;
+          Z[n] = (l / (layers - 1) - 0.5) * depth + (hash(c, r) - 0.5) * sp * 0.7;
+          A[n] = a * (l === layers - 1 ? 1 : 0.26);
+          n++;
+        }
+      }
+    }
+    count = n;
+    px = X;
+    py = Y;
+    pz = Z;
+    pa = A;
+    zbuf = new Float32Array(cols * rows);
+    tbuf = new Uint8Array(cols * rows);
+    ready = count > 0;
+    if (ready) canvas.classList.add("is-ready");
+  }
+  function draw(t, staticAngle) {
+    if (!ready) return;
+    var w = cols * cell;
+    var h = rows * cell;
+    var yaw, pitch;
+    if (staticAngle === true) {
+      yaw = -0.62;
+      pitch = 0.17;
+    } else {
+      offYaw += (offYawT - offYaw) * 0.07;
+      offPitch += (offPitchT - offPitch) * 0.07;
+      yaw = (FIX !== null) ? FIX + offYaw : t * 0.00034 + 0.55 + offYaw;
+      pitch = (FIX !== null ? 0.06 : 0.15) + offPitch;
+    }
+    var cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+    var cpit = Math.cos(pitch), spit = Math.sin(pitch);
+    zbuf.fill(-1e9);
+    tbuf.fill(0);
+    var i;
+    for (i = 0; i < count; i++) {
+      var x0 = px[i], y0 = py[i], z0 = pz[i];
+      var x1 = x0 * cyaw - z0 * syaw;
+      var z1 = x0 * syaw + z0 * cyaw;
+      var y1 = y0 * cpit - z1 * spit;
+      var z2 = y0 * spit + z1 * cpit;
+      var persp = focal / (focal - z2);
+      var sx = cx + x1 * persp;
+      var sy = cy + y1 * persp;
+      var gx = (sx / cell) | 0;
+      var gy = (sy / cell) | 0;
+      if (gx < 0 || gy < 0 || gx >= cols || gy >= rows) continue;
+      if (z2 <= zbuf[gy * cols + gx]) continue;
+      zbuf[gy * cols + gx] = z2;
+      var shade = 0.22 + 0.78 * pa[i];
+      tbuf[gy * cols + gx] = Math.round(shade * 255);
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = '400 ' + Math.round(cell * 1.02) + 'px "Courier New", ui-monospace, monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    var pCellX = pointer.x / cell, pCellY = pointer.y / cell;
+    var rad2 = 13 * 13;
+    for (var gy2 = 0; gy2 < rows; gy2++) {
+      for (var gx2 = 0; gx2 < cols; gx2++) {
+        var v = tbuf[gy2 * cols + gx2];
+        if (!v) continue;
+        var bright = v / 255;
+        if (pointer.active) {
+          var dx = gx2 - pCellX, dy = gy2 - pCellY;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < rad2) {
+            var f = 1 - d2 / rad2;
+            bright += f * f * 0.35;
+          }
+        }
+        if (bright > 0.96) bright = 0.96;
+        var idx = Math.min(RAMP.length - 1, Math.max(1, Math.round(bright * (RAMP.length - 1))));
+        var glyph = RAMP.charAt(idx);
+        if (glyph === " ") continue;
+        ctx.fillStyle = "rgba(255, 255, 255, " + bright.toFixed(3) + ")";
+        ctx.fillText(glyph, gx2 * cell + cell * 0.5, gy2 * cell + cell * 0.5);
+      }
+    }
+  }
+  function tick(now) {
+    if (!running) return;
+    if (!start) start = now;
+    draw(now - start, false);
+    frame = requestAnimationFrame(tick);
+  }
+  function run() {
+    if (running) return;
+    running = true;
+    frame = requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function refresh() {
+    build();
+    if (reduce.matches) {
+      stop();
+      draw(0, true);
+    } else {
+      start = 0;
+      run();
+    }
+  }
+  stage.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+    pointer.active = true;
+    offYawT = (pointer.x / Math.max(r.width, 1) - 0.5) * 0.9;
+    offPitchT = (pointer.y / Math.max(r.height, 1) - 0.5) * 0.5;
+  }, { passive: true });
+  stage.addEventListener("pointerleave", function () {
+    pointer.active = false;
+    offYawT = 0;
+    offPitchT = 0;
+  });
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refresh, 180);
+  });
+  if (reduce.addEventListener) reduce.addEventListener("change", refresh);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else if (!reduce.matches) { start = 0; run(); }
+  });
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (reduce.matches) return;
+        if (entry.isIntersecting) { start = 0; run(); } else stop();
+      });
+    }, { threshold: 0.01 }).observe(stage);
+  }
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('900 40px Paykan').then(refresh, refresh);
+  } else {
+    refresh();
+  }
+})();
+</script>
+</body>
+</html>

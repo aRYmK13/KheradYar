@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درس‌نامه‌ساز — خردیار</title>
+  <meta name="description" content="جزوه‌ات را بده؛ اول تحلیلش می‌کنیم و نقشهٔ مفهومی و شکاف‌هایش را درمی‌آوریم، بعد یک درس‌نامهٔ جلسه‌بندی‌شده و آمادهٔ چاپ می‌سازیم.">
+  <meta name="theme-color" content="#0d0e18">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass-icon.css">
+  <link rel="stylesheet" href="darsnameh.css">
+  <script>document.documentElement.classList.add("has-fade");</script>
+<script src="session.js?v=20261218c" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#dnRaw">پرش به کادرِ جزوه</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="خردیار، خانه">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="38" height="38" decoding="async" aria-hidden="true">
+      <span class="brand__name">خردیار</span>
+    </a>
+    <nav class="nav" aria-label="پیوندهای اصلی">
+      <a href="index.html#masir">مسیر آمادگی</a>
+      <a href="index.html#raveshha">روش‌ها</a>
+      <a href="darsnameh.html" aria-current="page">درس‌نامه‌ساز</a>
+      <a href="kargah.html">کارگاه</a>
+      <a href="yavar.html">دستیار</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="auth.html">ورود</a>
+      <a class="btn btn-ghost header-cta" href="path.html">مسیر من</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="page-fade">
+  <section class="dn" aria-labelledby="dnTitle">
+    <div class="container">
+      <header class="dn__head">
+        <span class="eyebrow">درس‌نامه‌ساز · مرحلهٔ ۱ و ۲</span>
+        <h1 id="dnTitle">جزوه‌ات را بده؛ درس‌نامهٔ کاملش را بگیر.</h1>
+        <p class="dn__lead">اول جزوه را می‌خوانیم — نه برای خلاصه‌کردن، برای فهمیدنِ ساختارش: چه مفهومی به چه چیزی وصل است، کجا ناقص مانده. بعد از همان تحلیل، یک درس‌نامهٔ جلسه‌بندی‌شده با مثال حل‌شده، اشتباه‌های رایج و تمرین می‌سازیم؛ آمادهٔ خواندن روی کاغذ.</p>
+        <ol class="dn__steps" id="dnSteps">
+          <li class="dn__step is-active" data-step="0">
+            <span class="dn__step-num">۰</span>
+            <span class="dn__step-body"><strong>جزوه</strong><small>متن را بچسبان یا فایل بده</small></span>
+          </li>
+          <li class="dn__step" data-step="1">
+            <span class="dn__step-num">۱</span>
+            <span class="dn__step-body"><strong>بررسی جزوه</strong><small>نقشهٔ مفهومی، شکاف‌ها، طرح جلسه</small></span>
+          </li>
+          <li class="dn__step" data-step="2">
+            <span class="dn__step-num">۲</span>
+            <span class="dn__step-body"><strong>درس‌نامه</strong><small>جلسه‌به‌جلسه، آمادهٔ چاپ</small></span>
+          </li>
+        </ol>
+      </header>
+      <div class="dn__grid">
+        <!-- ستونِ ورودی ------------------------------------------------------ -->
+        <aside class="dn__side">
+          <form class="dn-card" id="dnForm" novalidate>
+            <div class="dn-card__head">
+              <span class="dn-card__num">۱</span>
+              <h2>جزوه</h2>
+            </div>
+            <div class="dn-drop" id="dnDrop">
+              <input type="file" id="dnFile"
+                     accept=".pdf,.txt,.md,.markdown,.text,application/pdf,text/plain,text/markdown" hidden>
+              <button type="button" class="dn-drop__btn" id="dnPick">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span>انتخاب فایل</span>
+              </button>
+              <p class="dn-drop__hint">PDF، <code>.txt</code> یا <code>.md</code> — یا همین‌جا رهایش کن</p>
+            </div>
+            <label class="dn-label" for="dnRaw">متنِ جزوه</label>
+            <textarea class="dn-textarea" id="dnRaw" rows="9" spellcheck="false"
+                      placeholder="متن جزوه، خلاصهٔ دست‌نویس، یا هر چیزی که از کلاس داری…"></textarea>
+            <div class="dn-meta-row">
+              <span class="dn-hint" id="dnCount">۰ نویسه</span>
+              <button type="button" class="dn-linkbtn" id="dnSample">جزوهٔ نمونه</button>
+            </div>
+            <div class="dn-fields">
+              <div class="dn-field dn-field--wide">
+                <label class="dn-label" for="dnSubject">درس و فصل</label>
+                <input class="dn-input" id="dnSubject" type="text" placeholder="مثلاً زیست‌شناسی ۲ — گردش مواد">
+              </div>
+              <div class="dn-field">
+                <label class="dn-label" for="dnGrade">پایه</label>
+                <select class="dn-input" id="dnGrade">
+                  <optgroup label="دبستان">
+                    <option>اول</option>
+                    <option>دوم</option>
+                    <option>سوم</option>
+                    <option>چهارم</option>
+                    <option>پنجم</option>
+                    <option>ششم</option>
+                  </optgroup>
+                  <optgroup label="متوسطهٔ اول">
+                    <option>هفتم</option>
+                    <option>هشتم</option>
+                    <option>نهم</option>
+                  </optgroup>
+                  <optgroup label="متوسطهٔ دوم">
+                    <option>دهم</option>
+                    <option>یازدهم</option>
+                    <option selected>دوازدهم</option>
+                  </optgroup>
+                  <optgroup label="بعد از دیپلم">
+                    <option>دانشگاه</option>
+                    <option>کنکور</option>
+                  </optgroup>
+                </select>
+                <span class="dn-band" id="dnBand" aria-live="polite">متوسطهٔ دوم · ۹۰ دقیقه</span>
+              </div>
+              <div class="dn-field">
+                <label class="dn-label" for="dnExam">هدف</label>
+                <select class="dn-input" id="dnExam">
+                  <option selected>آزمون پایان‌ترم</option>
+                  <option>کنکور</option>
+                  <option>آزمون آزمایشی</option>
+                  <option>مرور شخصی</option><option>امتحان مدرسه</option><option>نهایی</option><option>یادگیری آزاد</option>
+                </select>
+              </div>
+              <div class="dn-field">
+                <label class="dn-label" for="dnSessions">تعداد جلسه</label>
+                <input class="dn-input" id="dnSessions" type="number" min="2" max="12" step="1" value="6" inputmode="numeric">
+              </div>
+              <div class="dn-field">
+                <label class="dn-label" for="dnLevel">سطح</label>
+                <select class="dn-input" id="dnLevel">
+                  <option>مبتدی</option>
+                  <option selected>متوسط</option>
+                  <option>پیشرفته</option>
+                </select>
+              </div>
+            </div>
+            <div class="dn-actions">
+              <button class="btn btn-primary dn-run" id="dnRun1" type="submit">
+                <span class="dn-run__label">بررسی جزوه</span>
+                <span class="dn-run__spin" aria-hidden="true"></span>
+              </button>
+              <button class="btn btn-ghost dn-run" id="dnRun2" type="button" disabled>
+                <span class="dn-run__label">ساخت درس‌نامه</span>
+                <span class="dn-run__spin" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="dn-status" id="dnStatus" role="status" aria-live="polite"></p>
+          </form>
+          <details class="dn-card dn-settings" id="dnSettings">
+            <summary>
+              <span>تنظیماتِ مدل</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="dn-settings__body">
+              <div class="dn-field">
+                <label class="dn-label" for="dnModel">مدل</label>
+                <select class="dn-input" id="dnModel">
+                  <option value="openai/gpt-oss-120b" selected>openai/gpt-oss-120b</option>
+                </select>
+              </div>
+              <div class="dn-field">
+                <label class="dn-label" for="dnTokens">سقف توکنِ هر پاسخ</label>
+                <input class="dn-input" id="dnTokens" type="number" min="1024" max="16384" step="512" value="4096" inputmode="numeric">
+                <p class="dn-hint">هر جلسه جدا تولید می‌شود، پس این سقف برای یک جلسه است نه کل درس‌نامه.</p>
+              </div>
+            </div>
+          </details>
+        </aside>
+        <!-- ستونِ خروجی ------------------------------------------------------ -->
+        <section class="dn__main" aria-label="خروجی">
+          <div class="dn-toolbar" id="dnToolbar">
+            <div class="dn-toolbar__state">
+              <span class="dn-dot" id="dnDot" aria-hidden="true"></span>
+              <span id="dnState">آماده</span>
+            </div>
+            <div class="dn-toolbar__acts">
+              <button type="button" class="dn-tool" id="dnStop" hidden>توقف</button>
+              <button type="button" class="dn-tool" id="dnCopy" disabled>کپی</button>
+              <button type="button" class="dn-tool" id="dnMd" disabled>Markdown</button>
+              <button type="button" class="dn-tool dn-tool--accent" id="dnPrint" disabled>
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none"
+                     stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 15h10v6H7z"/>
+                </svg>
+                چاپ / PDF
+              </button>
+            </div>
+          </div>
+          <div class="dn-empty" id="dnEmpty">
+            <div class="dn-empty__art" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                <rect x="30" y="16" width="60" height="88" rx="5"/>
+                <path d="M42 34h36M42 46h36M42 58h24M42 70h30M42 82h18"/>
+                <path d="M84 84c8-1 14 4 14 11s-6 12-14 12" stroke-dasharray="3 4" opacity=".55"/>
+                <circle cx="60" cy="60" r="46" opacity=".16"/>
+              </svg>
+            </div>
+            <p>هر چه در ستونِ کنار بنویسی، این‌جا شکل می‌گیرد: اول تحلیل، بعد درس‌نامه.</p>
+            <p class="dn-empty__hint">اگر تازه‌کاری، «جزوهٔ نمونه» را بزن تا مسیر را ببینی.</p>
+          </div>
+          <article class="dn-stage dn-stage--analysis" id="dnStage1" hidden aria-labelledby="dnStage1Title">
+            <header class="dn-stage__head">
+              <span class="dn-badge">مرحلهٔ ۱</span>
+              <h2 id="dnStage1Title">تحلیل جزوه</h2>
+              <button type="button" class="dn-stage__fold" id="dnFold1" aria-expanded="true"
+                      aria-controls="dnAnalysisBody">جمع‌کردن</button>
+            </header>
+            <div class="dn-md dn-prose" id="dnAnalysisBody"></div>
+          </article>
+          <article class="dn-stage dn-stage--doc" id="dnStage2" hidden aria-labelledby="dnStage2Title">
+            <header class="dn-stage__head">
+              <span class="dn-badge dn-badge--accent">مرحلهٔ ۲</span>
+              <h2 id="dnStage2Title">درس‌نامه</h2>
+              <span class="dn-stage__meta" id="dnProgress"></span>
+            </header>
+            <a class="btn btn-primary" href="kargah.html#ask">پرسش و تمرین از همین جزوه</a>
+            <div class="dn-doc dn-prose" id="dnDoc"></div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__bottom footer__bottom--slim">
+      <span>درس‌نامهٔ خودت، از جزوهٔ خودت</span>
+      <span>© ۱۴۰۵ خردیار</span>
+    </div>
+  </div>
+</footer>
+<script src="page-fade.js?v=20261218c" defer></script>
+<script src="glass-icon.js?v=20261218c" defer></script>
+<script src="ai-config.js?v=20261218c"></script>
+<script src="darsnameh.js?v=20261218c" defer></script>
+</body>
+</html>

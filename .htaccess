@@ -1,0 +1,66 @@
+﻿# خردیار — cPanel (Apache / LiteSpeed)
+# مسیرِ /api/* به api.php می‌رود؛ بقیهٔ صفحاتِ /app فقط با کوکیِ دروازه باز می‌شوند.
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ۰) دامنهٔ اصلی = https://www.kheradyar-study.ir
+  #    الف) بدونِ www → با www (و https)؛ مسیر و کوئری حفظ می‌شود
+  RewriteCond %{HTTP_HOST} ^kheradyar-study\.ir$ [NC]
+  RewriteRule ^ https://www.kheradyar-study.ir%{REQUEST_URI} [L,R=301]
+  #    ب) http روی www → https (پشتِ پروکسی/CDN هم حلقه نمی‌شود)
+  RewriteCond %{HTTP_HOST} ^www\.kheradyar-study\.ir$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP:X-Forwarded-SSL} !=on
+  RewriteRule ^ https://www.kheradyar-study.ir%{REQUEST_URI} [L,R=301]
+
+  # ۱) API → api.php  (فقط /api/ping به سلامت‌سنجِ مینیمالِ ping.php می‌رود
+  #    تا حتی اگر api.php روی PHP قدیمی خطای ۵۰۰ بدهد، دلیلش را بگوید)
+  RewriteRule ^api/ping/?$ ping.php [L,QSA]
+  RewriteRule ^api/ api.php [L,QSA]
+
+  # ۲) فایل‌های خصوصی و نقطه‌دار
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule \.(py|pyc|bat|md|sqlite3|log|ini|sh)$ - [F,L]
+
+  # ۳) ریشه → صفحهٔ «منتظر باشید»
+  RewriteRule ^$ index.html [L]
+
+  # ۴) فایل‌های عمومی (بدونِ دروازه)
+  RewriteRule ^(index\.html|panel\.html|ping\.php|gate\.js|gate\.config\.js|electric-logo\.css|electric-logo\.js|logo-assets\.js|emblem\.js|favicon\.ico)$ - [L]
+  RewriteRule ^assets/ - [L]
+
+  # ۵) پوشهٔ app → صفحهٔ اصلیِ آن
+  RewriteRule ^app/$ app/index.html [L]
+
+  # ۵.۱) نشانی‌های تمیز: /app/auth → /app/auth.html (نوار آدرس بدونِ .html می‌ماند)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^app/([A-Za-z0-9_-]+)/?$ app/$1.html [L,QSA]
+
+  # ۵.۲) اگر کسی هنوز /app/auth.html را باز کند → ۳۰۱ به نشانیِ تمیز
+  #      (index و 404 مستثنا؛ شرطِ THE_REQUEST جلوی حلقهٔ بازنویسیِ داخلی را می‌گیرد)
+  RewriteCond %{THE_REQUEST} \s/+app/([A-Za-z0-9_-]+)\.html[\s?] [NC]
+  RewriteCond %1 !^(index|404)$ [NC]
+  RewriteRule ^app/[A-Za-z0-9_-]+\.html$ /app/%1 [R=301,L,NE]
+
+  # ۵.۳) دارایی‌های صفحهٔ ۴۰۴ برای مهمان هم آزاد است (CSS، فونت، session)
+  RewriteRule ^app/(404\.html|styles\.css|page-fade\.js|session\.js)$ - [L]
+  RewriteRule ^app/assets/ - [L]
+
+  # ۵.۴) هر نشانیِ ناشناخته → ۴۰۴ (ErrorDocument پایین همان صفحهٔ سه‌بعدی را می‌دهد)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+
+  # ۶) دروازهٔ رمز برداشته شد؛ همهٔ صفحات سایت آزاد و مستقیم باز می‌شوند.
+  </IfModule>
+
+# ۴۰۴ سه‌بعدی — برای همه (مهمان و کاربر)
+ErrorDocument 404 /app/404.html
